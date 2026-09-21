@@ -107,7 +107,8 @@ public with sharing class SC_PniCarregamentoController {
         p.forasDeJanela = r.forasDeJanela;
         p.divergentes = r.divergentes;
 
-        registarOcorrencias(loteId, leitura.rejeicoes, r.rejeicoes, simulacao == true);
+        registarOcorrencias(loteId, leitura.rejeicoes, r.rejeicoes,
+                            r.estadosDesconhecidos, simulacao == true);
         somarNoLote(loteId, p);
         return p;
     }
@@ -182,7 +183,7 @@ public with sharing class SC_PniCarregamentoController {
 
     private static void registarOcorrencias(Id loteId,
             List<SC_PniCsv.Rejeicao> deLeitura, List<SC_PniCsv.Rejeicao> deEscrita,
-            Boolean simulacao) {
+            List<SC_PniCsv.Rejeicao> estadosDesconhecidos, Boolean simulacao) {
         List<Ocorrencia_Integracao__c> todas = new List<Ocorrencia_Integracao__c>();
         for (SC_PniCsv.Rejeicao r : deLeitura) {
             todas.add(SC_NosLote.ocorrencia(loteId, SC_NosLote.TIPO_REJEICAO,
@@ -191,6 +192,14 @@ public with sharing class SC_PniCarregamentoController {
         }
         for (SC_PniCsv.Rejeicao r : deEscrita) {
             todas.add(SC_NosLote.ocorrencia(loteId, SC_NosLote.TIPO_REJEICAO,
+                r.chave, 'WorkOrder',
+                'Linha ' + r.numero + ': ' + r.motivo, r.bruto));
+        }
+        // O estado desconhecido nao rejeita a linha: a ordem entrou sem ele. E aviso,
+        // e nao e reprocessavel, porque reler a mesma linha daria o mesmo resultado
+        // enquanto o valor nao for acrescentado a lista.
+        for (SC_PniCsv.Rejeicao r : estadosDesconhecidos) {
+            todas.add(SC_NosLote.ocorrencia(loteId, SC_NosLote.TIPO_AVISO,
                 r.chave, 'WorkOrder',
                 'Linha ' + r.numero + ': ' + r.motivo, r.bruto));
         }

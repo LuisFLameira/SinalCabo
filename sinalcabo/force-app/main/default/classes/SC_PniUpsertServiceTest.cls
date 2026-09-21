@@ -259,4 +259,164 @@ private class SC_PniUpsertServiceTest {
         System.assertEquals(4, a.inalterados);
         System.assertEquals(1, a.rejeicoes.size());
     }
+
+    // ------------------------------------------------------------------
+    // A lista fechada do estado do PNI
+    // ------------------------------------------------------------------
+    //
+    // O campo Estado no PNI é uma lista fechada cujos valores são o texto exacto do
+    // PNI. Estes testes põem a lista à mão para não dependerem do tipo que o campo
+    // tem na org no dia em que correm.
+
+    private static void listaFechadaCom(Set<String> activos) {
+        SC_PniUpsertService.estadosParaTeste = activos;
+    }
+
+    @IsTest
+    static void estadoDaListaGravaComoSempre() {
+        listaFechadaCom(new Set<String>{ 'Aguarda cadastro', 'Cadastro Enviado SP' });
+        Test.startTest();
+        SC_PniUpsertService.Resultado r = servico(false).tratar(new List<SC_PniLinha>{
+            linha('CRQ1', 'Cadastro Enviado SP', '2026-09-02')
+        });
+        Test.stopTest();
+        System.assertEquals(1, r.criados);
+        System.assertEquals(0, r.estadosDesconhecidos.size(),
+                            'um valor da lista não dá ocorrência nenhuma');
+        WorkOrder o = [
+            SELECT Estado_Aceitacao_Cliente__c, Assinatura_PNI__c FROM WorkOrder
+            WHERE Referencia_Ordem_Cliente__c = 'CRQ1'
+        ];
+        System.assertEquals('Cadastro Enviado SP', o.Estado_Aceitacao_Cliente__c);
+        System.assertNotEquals(null, o.Assinatura_PNI__c,
+                               'a assinatura avança quando o estado entra');
+    }
+
+    @IsTest
+    static void estadoForaDaListaNaoGravaEFicaContado() {
+        WorkOrder antes = ordemExistente('CRQ1', 'Aguarda cadastro');
+        listaFechadaCom(new Set<String>{ 'Aguarda cadastro', 'Cadastro Enviado SP' });
+        Test.startTest();
+        SC_PniUpsertService.Resultado r = servico(false).tratar(new List<SC_PniLinha>{
+            linha('CRQ1', 'Em Progresso', '2026-09-02')
+        });
+        Test.stopTest();
+        System.assertEquals(1, r.actualizados, 'a linha entra: o resto dela é bom');
+        System.assertEquals(0, r.rejeitados, 'e não é uma rejeição');
+        System.assertEquals(1, r.estadosDesconhecidos.size(),
+                            'o estado desconhecido tem de dar ocorrência');
+        System.assert(r.estadosDesconhecidos[0].motivo.contains('Em Progresso'),
+                      'a ocorrência tem de dizer que texto veio do PNI');
+        System.assertNotEquals(null, r.estadosDesconhecidos[0].bruto,
+                               'com a linha original guardada');
+
+        WorkOrder depois = [
+            SELECT Estado_Aceitacao_Cliente__c, Assinatura_PNI__c, Data_Alteracao_PNI__c
+            FROM WorkOrder WHERE Id = :antes.Id
+        ];
+        System.assertEquals('Aguarda cadastro', depois.Estado_Aceitacao_Cliente__c,
+                            'o estado que lá estava mantém-se');
+        System.assertEquals(Date.newInstance(2026, 9, 2), depois.Data_Alteracao_PNI__c,
+                            'os outros campos da linha gravam-se na mesma');
+        System.assertEquals(null, depois.Assinatura_PNI__c,
+            'a assinatura não avança, para o estado poder entrar quando o valor '
+            + 'for acrescentado à lista');
+    }
+
+    @IsTest
+    static void estadoDesactivadoTrataSeComoDesconhecido() {
+        // Finalizado é um dos estados históricos que a conversão deixou inactivos: o
+        // describe não o devolve como activo, logo o PNI não o pode voltar a escrever.
+        // A ordem de partida leva um valor activo de propósito: com a lista restrita,
+        // inserir uma ordem já com um valor inactivo falharia na própria inserção.
+        WorkOrder antes = ordemExistente('CRQ_TAB', 'Aguarda cadastro');
+        listaFechadaCom(new Set<String>{ 'Aguarda cadastro', 'Cadastro Enviado SP' });
+        Test.startTest();
+        SC_PniUpsertService.Resultado r = servico(false).tratar(new List<SC_PniLinha>{
+            linha('CRQ_TAB', 'Finalizado', '2026-09-02')
+        });
+        Test.stopTest();
+        System.assertEquals(1, r.estadosDesconhecidos.size(),
+                            'um valor inactivo não pode ser escrito');
+        System.assertEquals('Aguarda cadastro', [
+            SELECT Estado_Aceitacao_Cliente__c FROM WorkOrder WHERE Id = :antes.Id
+        ].Estado_Aceitacao_Cliente__c,
+            'e a ordem fica com o estado que já tinha');
+    }
+
+    @IsTest
+    static void umEstadoMauNaoTiraOsBonsDoFicheiro() {
+        listaFechadaCom(new Set<String>{ 'Aguarda cadastro', 'Cadastro Enviado SP' });
+        Test.startTest();
+        SC_PniUpsertService.Resultado r = servico(false).tratar(new List<SC_PniLinha>{
+            linha('CRQ1', 'Aguarda cadastro', '2026-09-01'),
+            linha('CRQ2', 'Anulado', '2026-09-01'),
+            linha('CRQ3', 'Cadastro Enviado SP', '2026-09-01')
+        });
+        Test.stopTest();
+        System.assertEquals(3, r.criados, 'as três ordens nascem');
+        System.assertEquals(1, r.estadosDesconhecidos.size());
+        Map<String, WorkOrder> porChave = new Map<String, WorkOrder>();
+        for (WorkOrder o : [
+            SELECT Referencia_Ordem_Cliente__c, Estado_Aceitacao_Cliente__c
+            FROM WorkOrder
+        ]) {
+            porChave.put(o.Referencia_Ordem_Cliente__c, o);
+        }
+        System.assertEquals('Aguarda cadastro',
+            porChave.get('CRQ1').Estado_Aceitacao_Cliente__c);
+        System.assertEquals(null,
+            porChave.get('CRQ2').Estado_Aceitacao_Cliente__c,
+            'a que trouxe o estado mau nasce sem estado, não deixa de nascer');
+        System.assertEquals('Cadastro Enviado SP',
+            porChave.get('CRQ3').Estado_Aceitacao_Cliente__c);
+    }
+
+    @IsTest
+    static void semListaFechadaAGuardaNaoTravaNada() {
+        // Um describe sem valores activos, que é o que acontece num campo de texto,
+        // tem de deixar a guarda inofensiva, senão nenhuma importação escreveria o
+        // estado. O valor usado é um dos 26, porque a lista restrita do campo não
+        // aceitaria outro: o que este teste prova é o ramo do conjunto vazio, não a
+        // escrita de um valor inventado.
+        listaFechadaCom(new Set<String>());
+        Test.startTest();
+        SC_PniUpsertService.Resultado r = servico(false).tratar(new List<SC_PniLinha>{
+            linha('CRQ1', 'Auditoria', '2026-09-01')
+        });
+        Test.stopTest();
+        System.assertEquals(1, r.criados);
+        System.assertEquals(0, r.estadosDesconhecidos.size(),
+                            'com a lista vazia nada é desconhecido');
+        System.assertEquals('Auditoria', [
+            SELECT Estado_Aceitacao_Cliente__c FROM WorkOrder
+            WHERE Referencia_Ordem_Cliente__c = 'CRQ1'
+        ].Estado_Aceitacao_Cliente__c);
+    }
+
+    @IsTest
+    static void linhaSemEstadoNaoDaOcorrencia() {
+        listaFechadaCom(new Set<String>{ 'Aguarda cadastro' });
+        Test.startTest();
+        SC_PniUpsertService.Resultado r = servico(false).tratar(new List<SC_PniLinha>{
+            linha('CRQ1', '', '2026-09-01')
+        });
+        Test.stopTest();
+        System.assertEquals(1, r.criados, 'uma linha sem estado entra na mesma');
+        System.assertEquals(0, r.estadosDesconhecidos.size(),
+                            'vazio não é desconhecido');
+    }
+
+    @IsTest
+    static void ocorrenciasDeEstadoSomamEntrePedacos() {
+        SC_PniUpsertService.Resultado a = new SC_PniUpsertService.Resultado();
+        a.estadosDesconhecidos.add(
+            new SC_PniCsv.Rejeicao(1, 'CRQ1', 'motivo', 'bruto'));
+        SC_PniUpsertService.Resultado b = new SC_PniUpsertService.Resultado();
+        b.estadosDesconhecidos.add(
+            new SC_PniCsv.Rejeicao(2, 'CRQ2', 'motivo', 'bruto'));
+        a.juntar(b);
+        System.assertEquals(2, a.estadosDesconhecidos.size(),
+                            'os pedaços do mesmo lote somam as ocorrências');
+    }
 }

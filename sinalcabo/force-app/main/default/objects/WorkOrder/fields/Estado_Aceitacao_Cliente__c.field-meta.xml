@@ -1,14 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Estado_Aceitacao_Cliente__c</fullName>
-    <description>Estado de aceitação da ordem no PNI, a plataforma onde a NOS valida o trabalho realizado. Valores por fixar com o cliente.</description>
-    <externalId>false</externalId>
-    <inlineHelpText>Preenchido pelo back-office enquanto não houver interface. Diz se a NOS já aceitou o trabalho.</inlineHelpText>
+    <description>Estado de aceitação da ordem no PNI, a plataforma onde a NOS valida o trabalho realizado. Lista fechada com os 26 estados da tabela de níveis do cliente, por ordem do ciclo. O valor de cada opção é o texto exacto do PNI, acentos e parênteses incluídos, porque a importação escreve e compara esse texto; nunca renomear. As opções inactivas são estados históricos que o PNI enviou e não constam da tabela.</description>
+    <inlineHelpText>Preenchido pela importação do PNI. Diz em que ponto do ciclo do PNI a ordem está.</inlineHelpText>
     <label>Estado no PNI</label>
-    <length>40</length>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>true</trackHistory>
-    <type>Text</type>
-    <unique>false</unique>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Em processamento</fullName>
+                <default>false</default>
+                <label>Em processamento</label>
+            </value>
+            <value>
+                <fullName>Emissão de manutenção</fullName>
+                <default>false</default>
+                <label>Emissão de manutenção</label>
+            </value>
+            <value>
+                <fullName>Em execução</fullName>
+                <default>false</default>
+                <label>Em execução</label>
+            </value>
+            <value>
+                <fullName>Validação Técnica</fullName>
+                <default>false</default>
+                <label>Validação Técnica</label>
+            </value>
+            <value>
+                <fullName>Emissão de construção</fullName>
+                <default>false</default>
+                <label>Emissão de construção</label>
+            </value>
+            <value>
+                <fullName>Emissão de projecto</fullName>
+                <default>false</default>
+                <label>Emissão de projecto</label>
+            </value>
+            <value>
+                <fullName>Pendente de conflitos</fullName>
+                <default>false</default>
+                <label>Pendente de conflitos</label>
+            </value>
+            <value>
+                <fullName>Pendente execução</fullName>
+                <default>false</default>
+                <label>Pendente execução</label>
+            </value>
+            <value>
+                <fullName>Pendente projecto SP</fullName>
+                <default>false</default>
+                <label>Pendente projecto SP</label>
+            </value>
+            <value>
+                <fullName>Pendente resolução</fullName>
+                <default>false</default>
+                <label>Pendente resolução</label>
+            </value>
+            <value>
+                <fullName>Validação Operacional</fullName>
+                <default>false</default>
+                <label>Validação Operacional</label>
+            </value>
+            <value>
+                <fullName>Aguarda cadastro</fullName>
+                <default>false</default>
+                <label>Aguarda cadastro</label>
+            </value>
+            <value>
+                <fullName>Pendente Validação Proj. SP</fullName>
+                <default>false</default>
+                <label>Pendente Validação Proj. SP</label>
+            </value>
+            <value>
+                <fullName>Cancelado</fullName>
+                <default>false</default>
+                <label>Cancelado</label>
+            </value>
+            <value>
+                <fullName>Concluído sem cadastro</fullName>
+                <default>false</default>
+                <label>Concluído sem cadastro</label>
+            </value>
+            <value>
+                <fullName>Cadastro Enviado SP</fullName>
+                <default>false</default>
+                <label>Cadastro Enviado SP</label>
+            </value>
+            <value>
+                <fullName>Aferição DRA</fullName>
+                <default>false</default>
+                <label>Aferição DRA</label>
+            </value>
+            <value>
+                <fullName>Aferição Operacional</fullName>
+                <default>false</default>
+                <label>Aferição Operacional</label>
+            </value>
+            <value>
+                <fullName>Devolvido SP</fullName>
+                <default>false</default>
+                <label>Devolvido SP</label>
+            </value>
+            <value>
+                <fullName>Em processamento (Cadastro)</fullName>
+                <default>false</default>
+                <label>Em processamento (Cadastro)</label>
+            </value>
+            <value>
+                <fullName>Incompleto</fullName>
+                <default>false</default>
+                <label>Incompleto</label>
+            </value>
+            <value>
+                <fullName>Validação de Sistema</fullName>
+                <default>false</default>
+                <label>Validação de Sistema</label>
+            </value>
+            <value>
+                <fullName>Concluído SP</fullName>
+                <default>false</default>
+                <label>Concluído SP</label>
+            </value>
+            <value>
+                <fullName>Em processamento (ICM)</fullName>
+                <default>false</default>
+                <label>Em processamento (ICM)</label>
+            </value>
+            <value>
+                <fullName>Concluído (Remunerado)</fullName>
+                <default>false</default>
+                <label>Concluído (Remunerado)</label>
+            </value>
+            <value>
+                <fullName>Auditoria</fullName>
+                <default>false</default>
+                <label>Auditoria</label>
+            </value>
+            <value>
+                <fullName>Aceite</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Aceite</label>
+            </value>
+            <value>
+                <fullName>Anulado</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Anulado</label>
+            </value>
+            <value>
+                <fullName>Em Progresso</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Em Progresso</label>
+            </value>
+            <value>
+                <fullName>Em actualização</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Em actualização</label>
+            </value>
+            <value>
+                <fullName>Finalizado</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Finalizado</label>
+            </value>
+            <value>
+                <fullName>Pendente Pré-Post (V. Téc)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pendente Pré-Post (V. Téc)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>

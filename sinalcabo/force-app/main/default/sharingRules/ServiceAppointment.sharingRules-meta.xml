@@ -1,3 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata"/>
-
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>SC_FS_Supervisor_Zona_Sul_1</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Par da regra da ordem: o supervisor da Zona Sul 1 ve e edita as marcacoes dessa zona. ATENCAO ao levar isto para outra org: o criterio da marcacao NAO aceita o nome do territorio, so o Id de 18 caracteres (dry-run de 18/09/2026: &quot;Enter a valid 15 or 18 character ID&quot;), ao contrario do mesmo criterio na ordem, que aceita &quot;Zona Sul 1&quot;. Este Id e o da Zona Sul 1 na fsbuild e tem de ser trocado pelo da org de destino. Desenho do Rui, 18/09/2026, seccao 3.</description>
+        <label>SC FS Supervisor Zona Sul 1</label>
+        <sharedTo>
+            <group>Zona_Sul_1</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>ServiceTerritoryId</field>
+            <operation>equals</operation>
+            <value>0Hhds000000kJMECA2</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

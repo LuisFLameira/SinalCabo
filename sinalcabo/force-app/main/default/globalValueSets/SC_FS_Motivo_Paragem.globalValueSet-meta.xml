@@ -23,9 +23,9 @@
     <customValue>
         <fullName>Meios da SinalCabo</fullName>
         <default>false</default>
-        <label>Meios da SinalCabo</label>
+        <label>Meios da Sinalcabo</label>
     </customValue>
-    <description>Motivos por que o prazo de uma ordem pode ficar suspenso. Os quatro primeiros são de terceiros e suspendem o prazo; os meios da SinalCabo não suspendem. Lista provisória, à espera de validação do operador. Vive num conjunto global porque é usada na ordem e na paragem: mudar aqui muda nos dois. Quem lhe acrescentar valores tem de rever a decisão do flow SC_FS_Ordem_Paragem, que enumera os motivos que suspendem.</description>
+    <description>Motivos por que o prazo de uma ordem pode ficar suspenso. Os quatro primeiros são de terceiros e suspendem o prazo; os meios da Sinalcabo não suspendem. Lista provisória, à espera de validação do operador. Vive num conjunto global porque é usada na ordem e na paragem: mudar aqui muda nos dois. Quem lhe acrescentar valores tem de rever a decisão do flow SC_FS_Ordem_Paragem, que enumera os motivos que suspendem.</description>
     <masterLabel>SC FS Motivo da paragem</masterLabel>
     <sorted>false</sorted>
 </GlobalValueSet>

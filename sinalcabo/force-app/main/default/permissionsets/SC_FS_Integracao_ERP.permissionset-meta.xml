@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Reservado para o utilizador de integracao do PHC. Nasce vazio de proposito: enche-se quando esse utilizador existir e o contrato de dados estiver fechado.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>SC FS Integracao ERP</label>
+</PermissionSet>

@@ -38,6 +38,12 @@ public with sharing class SC_PniUpsertService {
         /** Ordens em que o estado do ficheiro difere do que a ligação tinha escrito. */
         public Integer divergentes = 0;
         public List<SC_PniCsv.Rejeicao> rejeicoes = new List<SC_PniCsv.Rejeicao>();
+        /**
+         * Linhas em que o estado do ficheiro não é um valor activo da lista fechada.
+         * A ordem grava-se na mesma, sem o estado; isto é o que dá a ocorrência.
+         */
+        public List<SC_PniCsv.Rejeicao> estadosDesconhecidos =
+            new List<SC_PniCsv.Rejeicao>();
         public List<String> criadas = new List<String>();
 
         public void juntar(Resultado outro) {
@@ -49,6 +55,7 @@ public with sharing class SC_PniUpsertService {
             forasDeJanela += outro.forasDeJanela;
             divergentes += outro.divergentes;
             rejeicoes.addAll(outro.rejeicoes);
+            estadosDesconhecidos.addAll(outro.estadosDesconhecidos);
             criadas.addAll(outro.criadas);
         }
     }
@@ -118,8 +125,18 @@ public with sharing class SC_PniUpsertService {
                 r.divergentes++;
             }
 
+            Boolean estadoEntra = estadoConhecido(linha.estado());
+            if (!estadoEntra) {
+                r.estadosDesconhecidos.add(new SC_PniCsv.Rejeicao(
+                    linha.numero, chave,
+                    'O PNI enviou o estado "' + linha.estado() + '", que não é um '
+                    + 'valor activo da lista do campo Estado no PNI. A ordem ficou com '
+                    + 'o estado que já tinha; o resto da linha entrou.',
+                    linha.bruto));
+            }
+
             WorkOrder ordem = new WorkOrder();
-            aplicar(ordem, linha, nova);
+            aplicar(ordem, linha, nova, estadoEntra);
             paraGravar.add(ordem);
             referencias.add(chave);
             ehNova.add(nova);
@@ -189,11 +206,17 @@ public with sharing class SC_PniUpsertService {
      * Escreve na ordem só os campos que o ficheiro do PNI detém. Tudo o resto é da
      * ligação à NOS e fica como está.
      */
-    private void aplicar(WorkOrder ordem, SC_PniLinha linha, Boolean nova) {
+    private void aplicar(WorkOrder ordem, SC_PniLinha linha, Boolean nova,
+                         Boolean estadoEntra) {
         ordem.Referencia_Ordem_Cliente__c = linha.chave();
-        ordem.Estado_Aceitacao_Cliente__c = SC_PniCsv.ate(linha.estado(), 40);
+        if (estadoEntra) {
+            ordem.Estado_Aceitacao_Cliente__c = SC_PniCsv.ate(linha.estado(), 40);
+            // A assinatura só avança com o estado escrito. Deixando-a para trás, a
+            // linha continua a contar como alterada e o estado entra sozinho no dia
+            // em que o valor for acrescentado à lista, sem ninguém ter de o ir buscar.
+            ordem.Assinatura_PNI__c = linha.assinatura();
+        }
         ordem.Data_Alteracao_PNI__c = linha.dataAlteracao();
-        ordem.Assinatura_PNI__c = linha.assinatura();
         ordem.Origem_Registo__c = SC_PniConfig.ORIGEM_PNI;
         ordem.Ultimo_Lote__c = loteId;
         if (nova) {
@@ -206,6 +229,45 @@ public with sharing class SC_PniUpsertService {
                 ordem.AccountId = conta;
             }
         }
+    }
+
+    /**
+     * O campo é uma lista fechada cujos valores são o texto exacto do PNI. Um estado
+     * que não esteja lá, ou que esteja mas desactivado, faria a gravação inteira
+     * falhar; em vez disso não se escreve o estado e a linha dá ocorrência.
+     *
+     * Enquanto o campo for texto, o describe devolve zero valores e tudo passa, que é
+     * o que mantém esta guarda inofensiva antes da conversão.
+     */
+    private static Boolean estadoConhecido(String texto) {
+        if (String.isBlank(texto)) {
+            return true;
+        }
+        Set<String> validos = estadosValidos();
+        return validos.isEmpty() || validos.contains(texto);
+    }
+
+    private static Set<String> estadosLidos;
+
+    /** Os testes põem aqui a lista que querem, para não dependerem do tipo do campo. */
+    @TestVisible
+    private static Set<String> estadosParaTeste;
+
+    private static Set<String> estadosValidos() {
+        if (estadosParaTeste != null) {
+            return estadosParaTeste;
+        }
+        if (estadosLidos == null) {
+            estadosLidos = new Set<String>();
+            for (Schema.PicklistEntry e :
+                 WorkOrder.Estado_Aceitacao_Cliente__c.getDescribe()
+                     .getPicklistValues()) {
+                if (e.isActive()) {
+                    estadosLidos.add(e.getValue());
+                }
+            }
+        }
+        return estadosLidos;
     }
 
     private String assunto(SC_PniLinha linha) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Assign_ActionDateTime</name>
@@ -58,19 +58,19 @@
         </value>
     </choices>
     <choices>
-        <name>Choice_ResultadoCadastro_SemCadastro</name>
-        <choiceText>Sem cadastro</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Sem cadastro</stringValue>
-        </value>
-    </choices>
-    <choices>
         <name>Choice_ResultadoCadastro_PorDeterminar</name>
         <choiceText>Por determinar</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>Por determinar</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Choice_ResultadoCadastro_SemCadastro</name>
+        <choiceText>Sem cadastro</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Sem cadastro</stringValue>
         </value>
     </choices>
     <decisions>
@@ -169,7 +169,6 @@
                 <elementReference>varServiceAppointmentId</elementReference>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>ServiceAppointment</object>
         <outputReference>recServiceAppointment</outputReference>
         <queriedFields>Id</queriedFields>
@@ -177,7 +176,6 @@
         <queriedFields>AppointmentNumber</queriedFields>
         <queriedFields>Status</queriedFields>
         <queriedFields>ActualEndTime</queriedFields>
-        <storeOutputAutomatically>false</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>Get_WorkOrder</name>
@@ -196,7 +194,6 @@
                 <elementReference>varWorkOrderId</elementReference>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>WorkOrder</object>
         <outputReference>recWorkOrder</outputReference>
         <queriedFields>Id</queriedFields>
@@ -204,38 +201,7 @@
         <queriedFields>Estado_Cliente__c</queriedFields>
         <queriedFields>Estado_Aceitacao_Cliente__c</queriedFields>
         <queriedFields>Resultado_Cadastro__c</queriedFields>
-        <storeOutputAutomatically>false</storeOutputAutomatically>
     </recordLookups>
-    <recordUpdates>
-        <name>Update_WorkOrder_Fields</name>
-        <label>Update Work Order fields</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <connector>
-            <targetReference>Screen_Success</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recWorkOrder.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Resultado_Cadastro__c</field>
-            <value>
-                <elementReference>field_ResultadoCadastro</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Completed</stringValue>
-            </value>
-        </inputAssignments>
-        <object>WorkOrder</object>
-    </recordUpdates>
     <recordUpdates>
         <name>Update_ServiceAppointment_Close</name>
         <label>Update Service Appointment</label>
@@ -266,6 +232,36 @@
         </inputAssignments>
         <object>ServiceAppointment</object>
     </recordUpdates>
+    <recordUpdates>
+        <name>Update_WorkOrder_Fields</name>
+        <label>Update Work Order fields</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Screen_Success</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recWorkOrder.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Resultado_Cadastro__c</field>
+            <value>
+                <elementReference>field_ResultadoCadastro</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>WorkOrder</object>
+    </recordUpdates>
     <screens>
         <name>Screen_AlreadyCompleted</name>
         <label>Já concluída</label>
@@ -278,6 +274,14 @@
             <name>disp_AlreadyCompleted</name>
             <fieldText>&lt;p&gt;Esta OT já está concluída.&lt;/p&gt;&lt;p&gt;Service Appointment: {!recServiceAppointment.AppointmentNumber}&lt;/p&gt;&lt;p&gt;Status atual: {!recServiceAppointment.Status}&lt;/p&gt;&lt;p&gt;Actual End: {!recServiceAppointment.ActualEndTime}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -297,11 +301,27 @@
             <name>field_EstadoCliente</name>
             <fieldText>&lt;p&gt;Estado no NetGuard: {!recWorkOrder.Estado_Cliente__c}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>field_EstadoAceitacaoCliente</name>
             <fieldText>&lt;p&gt;Estado no PNI: {!recWorkOrder.Estado_Aceitacao_Cliente__c}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>field_ResultadoCadastro</name>
@@ -313,11 +333,27 @@
             <fieldType>DropdownBox</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>disp_Confirmar</name>
             <fieldText>&lt;p&gt;&lt;strong&gt;Fechar OT&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Service Appointment: {!recServiceAppointment.AppointmentNumber}&lt;/p&gt;&lt;p&gt;Status atual: {!recServiceAppointment.Status}&lt;/p&gt;&lt;p&gt;Novo Status: Completed&lt;/p&gt;&lt;p&gt;Actual End: {!varActionDateTime}&lt;/p&gt;&lt;p&gt;Work Order: {!recWorkOrder.WorkOrderNumber}&lt;/p&gt;&lt;p&gt;Resultado do cadastro: {!field_ResultadoCadastro}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -334,6 +370,14 @@
             <name>disp_NoWorkOrder</name>
             <fieldText>&lt;p&gt;Não foi possível identificar a Work Order associada a este Service Appointment.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -350,6 +394,14 @@
             <name>disp_Success</name>
             <fieldText>&lt;p&gt;OT/visita concluída com sucesso.&lt;/p&gt;&lt;p&gt;Service Appointment: {!recServiceAppointment.AppointmentNumber}&lt;/p&gt;&lt;p&gt;Actual End: {!varActionDateTime}&lt;/p&gt;&lt;p&gt;Work Order: {!recWorkOrder.WorkOrderNumber}&lt;/p&gt;&lt;p&gt;Estado no NetGuard: {!recWorkOrder.Estado_Cliente__c}&lt;/p&gt;&lt;p&gt;Estado no PNI: {!recWorkOrder.Estado_Aceitacao_Cliente__c}&lt;/p&gt;&lt;p&gt;Resultado do cadastro: {!field_ResultadoCadastro}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -362,6 +414,20 @@
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>Id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ParentId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>recServiceAppointment</name>
         <dataType>SObject</dataType>
@@ -377,20 +443,6 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>WorkOrder</objectType>
-    </variables>
-    <variables>
-        <name>Id</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>ParentId</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>UserId</name>

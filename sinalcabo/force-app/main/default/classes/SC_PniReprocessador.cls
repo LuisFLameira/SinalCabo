@@ -134,6 +134,10 @@ public with sharing class SC_PniReprocessador {
             novas.add(SC_NosLote.ocorrencia(lote.Id, SC_NosLote.TIPO_REJEICAO,
                 rej.chave, 'WorkOrder', rej.motivo, rej.bruto));
         }
+        for (SC_PniCsv.Rejeicao rej : escrita.estadosDesconhecidos) {
+            novas.add(SC_NosLote.ocorrencia(lote.Id, SC_NosLote.TIPO_AVISO,
+                rej.chave, 'WorkOrder', rej.motivo, rej.bruto));
+        }
         if (!novas.isEmpty()) {
             SC_NosLote.guardar(novas);
         }

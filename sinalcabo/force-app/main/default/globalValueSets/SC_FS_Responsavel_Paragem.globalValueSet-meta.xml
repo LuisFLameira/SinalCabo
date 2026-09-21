@@ -18,7 +18,7 @@
     <customValue>
         <fullName>SinalCabo</fullName>
         <default>false</default>
-        <label>SinalCabo</label>
+        <label>Sinalcabo</label>
     </customValue>
     <description>De quem é a espera que suspende o prazo de uma ordem. Vive num conjunto global porque é usada na ordem e na paragem. Entidade externa cobre autoridades, câmaras e licenciamentos.</description>
     <masterLabel>SC FS Responsável pela paragem</masterLabel>

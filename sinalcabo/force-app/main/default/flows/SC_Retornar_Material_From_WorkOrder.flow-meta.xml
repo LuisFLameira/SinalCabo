@@ -106,7 +106,7 @@
                 <leftValueReference>field_ReturnOrderQuantity</leftValueReference>
                 <operator>LessThan</operator>
                 <rightValue>
-                    <numberValue>1</numberValue>
+                    <numberValue>1.0</numberValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -239,6 +239,14 @@
             <name>disp_Confirmar</name>
             <fieldText>&lt;p&gt;&lt;strong&gt;Confirmar retorno de material&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Work Order: {!Get_WorkOrder.WorkOrderNumber}&lt;/p&gt;&lt;p&gt;Product: {!field_Product2Id}&lt;/p&gt;&lt;p&gt;Quantity: {!field_ReturnOrderQuantity}&lt;/p&gt;&lt;p&gt;Classificação: {!field_Classificacao}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -261,6 +269,14 @@
             <fieldText>Produto</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>field_ReturnOrderQuantity</name>
@@ -268,6 +284,15 @@
             <fieldText>Quantidade</fieldText>
             <fieldType>InputField</fieldType>
             <isRequired>true</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
             <name>field_Classificacao</name>
@@ -277,6 +302,14 @@
             <fieldText>Classificação</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -293,6 +326,14 @@
             <name>disp_QuantityError</name>
             <fieldText>&lt;p&gt;Quantidade inválida. Introduza um valor superior a 0.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -309,6 +350,14 @@
             <name>disp_Success</name>
             <fieldText>&lt;p&gt;Retorno de material registado.&lt;/p&gt;&lt;p&gt;Work Order: {!Get_WorkOrder.WorkOrderNumber}&lt;/p&gt;&lt;p&gt;Product: {!field_Product2Id}&lt;/p&gt;&lt;p&gt;Quantity: {!field_ReturnOrderQuantity}&lt;/p&gt;&lt;p&gt;Classificação: {!field_Classificacao}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>

@@ -230,4 +230,59 @@ private class SC_PniCarregamentoControllerTest {
         System.assertEquals(inicio.loteId, lote.Id);
         System.assertEquals(SC_NosLote.ESTADO_EM_CURSO, lote.Estado__c);
     }
+
+    @IsTest
+    static void estadoForaDaListaViraAvisoEAOrdemEntra() {
+        // A lista fechada põe-se à mão para o teste não depender do tipo que o campo
+        // tem na org. O que se prova é a ponte: o serviço conta, o ecrã grava a
+        // ocorrência, e a ordem entra na mesma sem o estado.
+        SC_PniUpsertService.estadosParaTeste =
+            new Set<String>{ 'Aguarda cadastro', 'Cadastro Enviado SP' };
+        String texto = CABECALHO + '\n'
+            + linhaDe('CRQ_A', 'Aguarda cadastro', '2026-09-01') + '\n'
+            + linhaDe('CRQ_B', 'Em Progresso', '2026-09-01') + '\n';
+
+        Test.startTest();
+        SC_PniCarregamentoController.Passagem inicio =
+            SC_PniCarregamentoController.iniciar('pni.csv', false);
+        SC_PniCarregamentoController.Passagem p =
+            SC_PniCarregamentoController.processar(
+                inicio.loteId, texto, null, 1, true, false);
+        SC_PniCarregamentoController.concluir(inicio.loteId);
+        Test.stopTest();
+
+        System.assertEquals(2, p.criados, 'as duas ordens têm de nascer');
+        System.assertEquals(0, p.rejeitados,
+                            'um estado desconhecido não rejeita a linha');
+
+        List<Ocorrencia_Integracao__c> ocorrencias = [
+            SELECT Tipo__c, Mensagem__c, Conteudo__c, Reprocessavel__c, Chave_Origem__c
+            FROM Ocorrencia_Integracao__c WHERE Lote__c = :inicio.loteId
+        ];
+        System.assertEquals(1, ocorrencias.size(),
+                            'só a linha com o estado desconhecido deixa ocorrência');
+        System.assertEquals(SC_NosLote.TIPO_AVISO, ocorrencias[0].Tipo__c,
+                            'é aviso e não rejeição: a ordem entrou');
+        System.assertEquals(false, ocorrencias[0].Reprocessavel__c,
+            'reler a mesma linha daria o mesmo enquanto o valor não for '
+            + 'acrescentado à lista');
+        System.assertEquals('CRQ_B', ocorrencias[0].Chave_Origem__c);
+        System.assert(ocorrencias[0].Mensagem__c.contains('Em Progresso'),
+                      'a mensagem tem de dizer que texto veio do PNI');
+        System.assert(ocorrencias[0].Conteudo__c.contains('Em Progresso'),
+                      'e a linha original fica guardada');
+
+        Map<String, WorkOrder> porChave = new Map<String, WorkOrder>();
+        for (WorkOrder o : [
+            SELECT Referencia_Ordem_Cliente__c, Estado_Aceitacao_Cliente__c
+            FROM WorkOrder
+        ]) {
+            porChave.put(o.Referencia_Ordem_Cliente__c, o);
+        }
+        System.assertEquals('Aguarda cadastro',
+            porChave.get('CRQ_A').Estado_Aceitacao_Cliente__c);
+        System.assertEquals(null,
+            porChave.get('CRQ_B').Estado_Aceitacao_Cliente__c,
+            'a ordem entra sem o estado, não deixa de entrar');
+    }
 }

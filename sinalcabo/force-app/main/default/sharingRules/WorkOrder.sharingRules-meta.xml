@@ -1,3 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata"/>
-
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>SC_FS_Supervisor_Zona_Sul_1</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Supervisor da Zona Sul 1: ve e edita as ordens dessa zona. Quem supervisiona entra no grupo publico Zona Sul 1, que a plataforma cria com o territorio, e nao no da zona ao lado. DOIS AVISOS ao levar isto para outra org, os dois provados na fsbuild a 18/09/2026. Primeiro: o valor tem de ser o Id de 18 caracteres do territorio, e este Id e o da fsbuild. Com o nome &quot;Zona Sul 1&quot; o deploy responde Succeeded, a regra fica na org com ar certo e partilha ZERO registos, em silencio; trocado o nome pelo Id, as 103 ordens da zona apareceram. Segundo: o includeRecordsOwnedByAll nasce false se nao for escrito, e a plataforma recusa altera-lo depois (&quot;You can t edit the includeRecordsOwnedByAll field after the sharing rule is created&quot;), ou seja uma regra criada sem ele tem de ser apagada e recriada. Desenho do Rui, 18/09/2026, seccao 3.</description>
+        <label>SC FS Supervisor Zona Sul 1</label>
+        <sharedTo>
+            <group>Zona_Sul_1</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>ServiceTerritoryId</field>
+            <operation>equals</operation>
+            <value>0Hhds000000kJMECA2</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

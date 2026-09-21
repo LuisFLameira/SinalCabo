@@ -463,7 +463,7 @@ Técnico notificado: {!Obter_o_recurso.Name}
 Registo da ordem:
 {!fLigacao}
 
-Mensagem automática do Field Service da SinalCabo.</text>
+Mensagem automática do Field Service da Sinalcabo.</text>
     </textTemplates>
     <textTemplates>
         <name>tplCorpoNotificacao</name>

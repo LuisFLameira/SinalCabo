@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Estado_Cliente__c</fullName>
-    <description>Estado da tarefa do lado da NOS, lido da API. É informação do operador e nunca altera o estado da ordem na SinalCabo.</description>
+    <description>Estado da tarefa do lado da NOS, lido da API. É informação do operador e nunca altera o estado da ordem na Sinalcabo.</description>
     <inlineHelpText>Só a NOS escreve aqui. Se a NOS fechar e a ordem ainda estiver aberta do nosso lado, a ordem aparece na vista de fechadas sem fecho.</inlineHelpText>
     <label>Estado no NetGuard</label>
     <required>false</required>
