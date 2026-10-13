@@ -42,6 +42,7 @@
         <fields>Name</fields>
         <fields>DayOrder</fields>
         <fields>ShiftTemplate</fields>
+        <fields>Occurrence</fields>
         <relatedList>ShiftPatternEntries</relatedList>
     </relatedLists>
     <relatedLists>

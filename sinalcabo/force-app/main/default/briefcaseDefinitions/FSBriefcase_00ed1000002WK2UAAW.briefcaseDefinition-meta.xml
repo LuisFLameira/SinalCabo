@@ -75,6 +75,36 @@
                 <relationshipType>ChildToParent</relationshipType>
                 <targetEntity>WorkOrder</targetEntity>
             </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>false</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>true</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relationshipField>ParentWorkOrderId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>WorkOrder</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>false</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>true</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relationshipField>WorkOrderId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>WorkOrderLineItem</targetEntity>
+            </relatedRules>
             <relationshipField>ParentRecordId</relationshipField>
             <relationshipType>ChildToParent</relationshipType>
             <targetEntity>WorkOrder</targetEntity>
@@ -506,15 +536,15 @@
                     <queryScope>Everything</queryScope>
                     <recordLimit>10000</recordLimit>
                     <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>RelatedRecordId</relationshipField>
+                    <relationshipField>ProductTransferId</relationshipField>
                     <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>SerializedProductTransaction</targetEntity>
+                    <targetEntity>ProductTransferState</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>ReceivedById</relationshipField>
+                    <relationshipField>LastModifiedById</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
                 </relatedRules>
@@ -522,9 +552,27 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>DestinationLocationId</relationshipField>
+                    <relatedRules>
+                        <isAscendingOrder>false</isAscendingOrder>
+                        <queryScope>Everything</queryScope>
+                        <recordLimit>10000</recordLimit>
+                        <recordLimitDist>2000</recordLimitDist>
+                        <relationshipField>ProductItemId</relationshipField>
+                        <relationshipType>ParentToChild</relationshipType>
+                        <targetEntity>SerializedProduct</targetEntity>
+                    </relatedRules>
+                    <relationshipField>SourceProductItemId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Location</targetEntity>
+                    <targetEntity>ProductItem</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>RelatedRecordId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>SerializedProductTransaction</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <briefcaseRuleFilters>
@@ -576,26 +624,25 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relatedRules>
-                        <isAscendingOrder>false</isAscendingOrder>
-                        <queryScope>Everything</queryScope>
-                        <recordLimit>10000</recordLimit>
-                        <recordLimitDist>2000</recordLimitDist>
-                        <relationshipField>ProductItemId</relationshipField>
-                        <relationshipType>ParentToChild</relationshipType>
-                        <targetEntity>SerializedProduct</targetEntity>
-                    </relatedRules>
-                    <relationshipField>SourceProductItemId</relationshipField>
+                    <relationshipField>DestinationLocationId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>ProductItem</targetEntity>
+                    <targetEntity>Location</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>ProductRequestId</relationshipField>
+                    <relationshipField>Product2Id</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>ProductRequest</targetEntity>
+                    <targetEntity>Product2</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>ReceivedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -609,26 +656,9 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>Product2Id</relationshipField>
+                    <relationshipField>ProductRequestId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Product2</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>ProductTransferId</relationshipField>
-                    <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>ProductTransferState</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
+                    <targetEntity>ProductRequest</targetEntity>
                 </relatedRules>
                 <relationshipField>DestinationLocationId</relationshipField>
                 <relationshipType>ParentToChild</relationshipType>
@@ -665,14 +695,6 @@
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>ResourceId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>ServiceResource</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
                 <recordLimit>10000</recordLimit>
                 <recordLimitDist>2000</recordLimitDist>
                 <relatedRules>
@@ -699,7 +721,15 @@
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relationshipField>CreatedById</relationshipField>
+                <relationshipField>ResourceId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>ServiceResource</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>LastModifiedById</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
                 <targetEntity>User</targetEntity>
             </relatedRules>
@@ -707,7 +737,7 @@
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relationshipField>LastModifiedById</relationshipField>
+                <relationshipField>CreatedById</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
                 <targetEntity>User</targetEntity>
             </relatedRules>
@@ -767,259 +797,10 @@
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relationshipField>OwnerId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>OperatingHoursId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>OperatingHours</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
                 <relationshipField>CreatedById</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
                 <targetEntity>User</targetEntity>
             </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>ParentTerritoryId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>ServiceTerritory</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>LastModifiedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>SchedulingConstraintId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>SchedulingConstraint</targetEntity>
-            </relatedRules>
-            <relationshipField>ServiceTerritoryId</relationshipField>
-            <relationshipType>ChildToParent</relationshipType>
-            <targetEntity>ServiceTerritory</targetEntity>
-        </relatedRules>
-        <relatedRules>
-            <isAscendingOrder>false</isAscendingOrder>
-            <queryScope>Everything</queryScope>
-            <recordLimit>2000</recordLimit>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>LastModifiedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>CreatedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>ManagerId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relationshipField>OwnerId</relationshipField>
-            <relationshipType>ChildToParent</relationshipType>
-            <targetEntity>User</targetEntity>
-        </relatedRules>
-        <relatedRules>
-            <isAscendingOrder>false</isAscendingOrder>
-            <queryScope>Everything</queryScope>
-            <recordLimit>2000</recordLimit>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>LastModifiedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>CreatedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>ManagerId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relationshipField>CreatedById</relationshipField>
-            <relationshipType>ChildToParent</relationshipType>
-            <targetEntity>User</targetEntity>
-        </relatedRules>
-        <relatedRules>
-            <isAscendingOrder>false</isAscendingOrder>
-            <queryScope>Everything</queryScope>
-            <recordLimit>2000</recordLimit>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>LastModifiedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>CreatedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>OwnerId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>ParentId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>Account</targetEntity>
-            </relatedRules>
-            <relationshipField>AccountId</relationshipField>
-            <relationshipType>ChildToParent</relationshipType>
-            <targetEntity>Account</targetEntity>
-        </relatedRules>
-        <relatedRules>
-            <isAscendingOrder>false</isAscendingOrder>
-            <queryScope>Everything</queryScope>
-            <recordLimit>2000</recordLimit>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>CreatedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>LastModifiedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>ManagerId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relationshipField>LastModifiedById</relationshipField>
-            <relationshipType>ChildToParent</relationshipType>
-            <targetEntity>User</targetEntity>
-        </relatedRules>
-        <relatedRules>
-            <isAscendingOrder>false</isAscendingOrder>
-            <queryScope>Everything</queryScope>
-            <recordLimit>2000</recordLimit>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>OwnerId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>LastModifiedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>CreatedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relationshipField>WorkTypeId</relationshipField>
-            <relationshipType>ChildToParent</relationshipType>
-            <targetEntity>WorkType</targetEntity>
-        </relatedRules>
-        <relatedRules>
-            <isAscendingOrder>false</isAscendingOrder>
-            <queryScope>Everything</queryScope>
-            <recordLimit>10000</recordLimit>
-            <recordLimitDist>2000</recordLimitDist>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <relationshipField>CreatedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <relationshipField>ServiceResourceId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>ServiceResource</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <relationshipField>LastModifiedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relationshipField>ServiceAppointmentId</relationshipField>
-            <relationshipType>ParentToChild</relationshipType>
-            <targetEntity>AssignedResource</targetEntity>
-        </relatedRules>
-        <relatedRules>
-            <isAscendingOrder>false</isAscendingOrder>
-            <queryScope>Everything</queryScope>
-            <recordLimit>2000</recordLimit>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
@@ -1060,14 +841,6 @@
                 <relationshipType>ChildToParent</relationshipType>
                 <targetEntity>User</targetEntity>
             </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>CreatedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
             <relationshipField>ContactId</relationshipField>
             <relationshipType>ChildToParent</relationshipType>
             <targetEntity>Contact</targetEntity>
@@ -1091,7 +864,300 @@
                 </fldSvcBriefcaseRuleConfig>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relationshipField>ParentRecordId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>ServiceAppointment</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relationshipField>ParentId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>ServiceReport</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>true</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relationshipField>ParentWorkOrderLineItemId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>WorkOrderLineItem</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
+                <relationshipField>WorkTypeId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>WorkType</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>Product2Id</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>Product2</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>LastModifiedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>true</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>AssetId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>Asset</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relationshipField>RelatedRecordId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>SkillRequirement</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>CreatedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>true</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>WorkOrderId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>WorkOrder</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>true</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>ParentWorkOrderLineItemId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>WorkOrderLineItem</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>OrderId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>Order</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relatedRules>
+                        <isAscendingOrder>false</isAscendingOrder>
+                        <queryScope>Everything</queryScope>
+                        <recordLimit>10000</recordLimit>
+                        <relationshipField>LatestPublishedVersionId</relationshipField>
+                        <relationshipType>ChildToParent</relationshipType>
+                        <targetEntity>ContentVersion</targetEntity>
+                    </relatedRules>
+                    <relationshipField>ContentDocumentId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>ContentDocument</targetEntity>
+                </relatedRules>
+                <relationshipField>LinkedEntityId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>ContentDocumentLink</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relatedRules>
+                        <isAscendingOrder>false</isAscendingOrder>
+                        <queryScope>Everything</queryScope>
+                        <recordLimit>10000</recordLimit>
+                        <relationshipField>Product2Id</relationshipField>
+                        <relationshipType>ChildToParent</relationshipType>
+                        <targetEntity>Product2</targetEntity>
+                    </relatedRules>
+                    <relationshipField>LocationId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ProductItem</targetEntity>
+                </relatedRules>
+                <relationshipField>LocationId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>Location</targetEntity>
+            </relatedRules>
+            <relationshipField>ParentRecordId</relationshipField>
+            <relationshipType>ChildToParent</relationshipType>
+            <targetEntity>WorkOrderLineItem</targetEntity>
+        </relatedRules>
+        <relatedRules>
+            <isAscendingOrder>false</isAscendingOrder>
+            <queryScope>Everything</queryScope>
+            <recordLimit>2000</recordLimit>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>CreatedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>LastModifiedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>OwnerId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relationshipField>WorkTypeId</relationshipField>
+            <relationshipType>ChildToParent</relationshipType>
+            <targetEntity>WorkType</targetEntity>
+        </relatedRules>
+        <relatedRules>
+            <isAscendingOrder>false</isAscendingOrder>
+            <queryScope>Everything</queryScope>
+            <recordLimit>10000</recordLimit>
+            <recordLimitDist>2000</recordLimitDist>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <relationshipField>LastModifiedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <relationshipField>CreatedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <relationshipField>ServiceResourceId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>ServiceResource</targetEntity>
+            </relatedRules>
+            <relationshipField>ServiceAppointmentId</relationshipField>
+            <relationshipType>ParentToChild</relationshipType>
+            <targetEntity>AssignedResource</targetEntity>
+        </relatedRules>
+        <relatedRules>
+            <isAscendingOrder>false</isAscendingOrder>
+            <queryScope>Everything</queryScope>
+            <recordLimit>2000</recordLimit>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>CreatedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>ManagerId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>LastModifiedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relationshipField>CreatedById</relationshipField>
+            <relationshipType>ChildToParent</relationshipType>
+            <targetEntity>User</targetEntity>
+        </relatedRules>
+        <relatedRules>
+            <fldSvcBriefcaseRuleConfig>
+                <shouldPrimeActions>true</shouldPrimeActions>
+                <shouldPrimeForms>false</shouldPrimeForms>
+                <shouldPrimeLwcsWithContext>true</shouldPrimeLwcsWithContext>
+                <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+            </fldSvcBriefcaseRuleConfig>
+            <isAscendingOrder>false</isAscendingOrder>
+            <queryScope>Everything</queryScope>
+            <recordLimit>2000</recordLimit>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>OwnerId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
@@ -1099,6 +1165,60 @@
                     <relationshipField>CreatedById</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>OperatingHoursId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>OperatingHours</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>SchedulingConstraintId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>SchedulingConstraint</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>ParentTerritoryId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>ServiceTerritory</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relationshipField>ServiceTerritoryId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>ServiceTerritory</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>AssetId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Asset</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1112,24 +1232,72 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>ContactId</relationshipField>
+                    <relationshipField>ServiceContractId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Contact</targetEntity>
+                    <targetEntity>ServiceContract</targetEntity>
                 </relatedRules>
                 <relatedRules>
-                    <fldSvcBriefcaseRuleConfig>
-                        <shouldPrimeActions>true</shouldPrimeActions>
-                        <shouldPrimeForms>false</shouldPrimeForms>
-                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
-                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>AccountId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Account</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>BusinessHoursId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>BusinessHours</targetEntity>
+                </relatedRules>
+                <relationshipField>EntitlementId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>Entitlement</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>10000</recordLimit>
-                    <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>ParentRecordId</relationshipField>
-                    <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>ServiceAppointment</targetEntity>
+                    <relationshipField>BusinessHoursId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>BusinessHours</targetEntity>
+                </relatedRules>
+                <relationshipField>ParentEntityId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>EntityMilestone</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>true</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <fldSvcBriefcaseRuleConfig>
@@ -1149,26 +1317,9 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>ServiceTerritoryId</relationshipField>
+                    <relationshipField>ContactId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>ServiceTerritory</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>ParentEntityId</relationshipField>
-                    <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>EntityMilestone</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>Celula__c</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Celula__c</targetEntity>
+                    <targetEntity>Contact</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1178,23 +1329,6 @@
                     <relationshipField>Ordem__c</relationshipField>
                     <relationshipType>ParentToChild</relationshipType>
                     <targetEntity>Ocorrencia_Integracao__c</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>WorkTypeId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>WorkType</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>Ordem__c</relationshipField>
-                    <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>Paragem_Ordem__c</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1217,27 +1351,9 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>EntitlementId</relationshipField>
+                    <relationshipField>Celula__c</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Entitlement</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>ParentId</relationshipField>
-                    <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>ServiceReport</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>WorkOrderId</relationshipField>
-                    <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>ProductConsumed</targetEntity>
+                    <targetEntity>Celula__c</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <fldSvcBriefcaseRuleConfig>
@@ -1252,6 +1368,93 @@
                     <relationshipField>AssetId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>Asset</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentWorkOrderId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>WorkOrder</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>OwnerId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>WorkOrderId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>WorkOrderLineItem</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>WorkOrderId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ProductConsumed</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>EntitlementId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Entitlement</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ServiceReport</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentRecordId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ServiceAppointment</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1272,10 +1475,28 @@
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentEntityId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>EntityMilestone</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>Ordem__c</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>Paragem_Ordem__c</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>OwnerId</relationshipField>
+                    <relationshipField>ServiceTerritoryId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
+                    <targetEntity>ServiceTerritory</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1336,47 +1557,9 @@
                 <queryScope>Everything</queryScope>
                 <recordLimit>10000</recordLimit>
                 <recordLimitDist>2000</recordLimitDist>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>SkillId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Skill</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <fldSvcBriefcaseRuleConfig>
-                        <shouldPrimeActions>true</shouldPrimeActions>
-                        <shouldPrimeForms>false</shouldPrimeForms>
-                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
-                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-                    </fldSvcBriefcaseRuleConfig>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>RelatedRecordId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>WorkOrderLineItem</targetEntity>
-                </relatedRules>
-                <relationshipField>RelatedRecordId</relationshipField>
+                <relationshipField>ParentId</relationshipField>
                 <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>SkillRequirement</targetEntity>
+                <targetEntity>ServiceReport</targetEntity>
             </relatedRules>
             <relatedRules>
                 <fldSvcBriefcaseRuleConfig>
@@ -1392,9 +1575,34 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
+                    <relationshipField>Product2Id</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Product2</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>ContactId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Contact</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
                     <relationshipField>LastModifiedById</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>AssetId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>Case</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1411,31 +1619,6 @@
                     <relationshipField>AccountId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>Account</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>AssetId</relationshipField>
-                    <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>Case</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>ContactId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Contact</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>Product2Id</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Product2</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1465,231 +1648,6 @@
                 <relationshipField>AssetId</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
                 <targetEntity>Asset</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>ParentTerritoryId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>ServiceTerritory</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>OwnerId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>SchedulingConstraintId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>SchedulingConstraint</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>OperatingHoursId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>OperatingHours</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relationshipField>ServiceTerritoryId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>ServiceTerritory</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>ManagerId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relationshipField>LastModifiedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>OwnerId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>ReportsToId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Contact</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>AccountId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Account</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>KAM_Responsavel__c</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relationshipField>ContactId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>Contact</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>OwnerId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relationshipField>WorkTypeId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>WorkType</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>ManagerId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relationshipField>CreatedById</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>User</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <recordLimitDist>2000</recordLimitDist>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>BusinessHoursId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>BusinessHours</targetEntity>
-                </relatedRules>
-                <relationshipField>ParentEntityId</relationshipField>
-                <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>EntityMilestone</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
@@ -1724,15 +1682,345 @@
                     <queryScope>Everything</queryScope>
                     <recordLimit>10000</recordLimit>
                     <recordLimitDist>2000</recordLimitDist>
-                    <relationshipField>ServiceAppointmentId</relationshipField>
+                    <relationshipField>Ordem__c</relationshipField>
                     <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>AssignedResource</targetEntity>
+                    <targetEntity>Paragem_Ordem__c</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ServiceReport</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>AccountId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Account</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>CaseId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Case</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>ContactId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Contact</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>ServiceTerritoryId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>ServiceTerritory</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>EntitlementId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Entitlement</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>WorkOrderId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>WorkOrderLineItem</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>AssetId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Asset</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>Celula__c</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Celula__c</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>RelatedRecordId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>SkillRequirement</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>WorkOrderId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ProductConsumed</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>Ordem__c</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>Ocorrencia_Integracao__c</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentRecordId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ServiceAppointment</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentEntityId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>EntityMilestone</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>10000</recordLimit>
                     <relationshipField>OwnerId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>ServiceContractId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>ServiceContract</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relatedRules>
+                        <isAscendingOrder>false</isAscendingOrder>
+                        <queryScope>Everything</queryScope>
+                        <recordLimit>10000</recordLimit>
+                        <relatedRules>
+                            <isAscendingOrder>false</isAscendingOrder>
+                            <queryScope>Everything</queryScope>
+                            <recordLimit>10000</recordLimit>
+                            <relationshipField>LatestPublishedVersionId</relationshipField>
+                            <relationshipType>ChildToParent</relationshipType>
+                            <targetEntity>ContentVersion</targetEntity>
+                        </relatedRules>
+                        <relationshipField>ContentDocumentId</relationshipField>
+                        <relationshipType>ChildToParent</relationshipType>
+                        <targetEntity>ContentDocument</targetEntity>
+                    </relatedRules>
+                    <relationshipField>LinkedEntityId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ContentDocumentLink</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relatedRules>
+                        <isAscendingOrder>false</isAscendingOrder>
+                        <queryScope>Everything</queryScope>
+                        <recordLimit>10000</recordLimit>
+                        <recordLimitDist>2000</recordLimitDist>
+                        <relatedRules>
+                            <isAscendingOrder>false</isAscendingOrder>
+                            <queryScope>Everything</queryScope>
+                            <recordLimit>10000</recordLimit>
+                            <relationshipField>Product2Id</relationshipField>
+                            <relationshipType>ChildToParent</relationshipType>
+                            <targetEntity>Product2</targetEntity>
+                        </relatedRules>
+                        <relationshipField>LocationId</relationshipField>
+                        <relationshipType>ParentToChild</relationshipType>
+                        <targetEntity>ProductItem</targetEntity>
+                    </relatedRules>
+                    <relationshipField>LocationId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Location</targetEntity>
+                </relatedRules>
+                <relationshipField>ParentWorkOrderId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>WorkOrder</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>AccountId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Account</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>ContactId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Contact</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>OwnerId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relationshipField>ServiceContractId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>ServiceContract</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>ParentId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Account</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>OwnerId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relationshipField>AccountId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>Account</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>RelatedRecordId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>WorkOrderLineItem</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
                 </relatedRules>
@@ -1748,9 +2036,49 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>10000</recordLimit>
-                    <relationshipField>ContactId</relationshipField>
+                    <relationshipField>SkillId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Contact</targetEntity>
+                    <targetEntity>Skill</targetEntity>
+                </relatedRules>
+                <relationshipField>RelatedRecordId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>SkillRequirement</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>true</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>Product2Id</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Product2</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ServiceReport</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <fldSvcBriefcaseRuleConfig>
@@ -1762,8 +2090,55 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
                     <relationshipField>ParentRecordId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ServiceAppointment</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>RelatedRecordId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>SkillRequirement</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>ParentWorkOrderLineItemId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>WorkOrderLineItem</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>OrderId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Order</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ParentWorkOrderLineItemId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
                     <targetEntity>WorkOrderLineItem</targetEntity>
                 </relatedRules>
                 <relatedRules>
@@ -1775,20 +2150,18 @@
                     <targetEntity>WorkType</targetEntity>
                 </relatedRules>
                 <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>10000</recordLimit>
-                    <relationshipField>ServiceTerritoryId</relationshipField>
+                    <relationshipField>AssetId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>ServiceTerritory</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>AccountId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Account</targetEntity>
+                    <targetEntity>Asset</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1798,18 +2171,172 @@
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
                 </relatedRules>
-                <relationshipField>ParentRecordId</relationshipField>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relatedRules>
+                        <isAscendingOrder>false</isAscendingOrder>
+                        <queryScope>Everything</queryScope>
+                        <recordLimit>10000</recordLimit>
+                        <relatedRules>
+                            <isAscendingOrder>false</isAscendingOrder>
+                            <queryScope>Everything</queryScope>
+                            <recordLimit>10000</recordLimit>
+                            <relationshipField>LatestPublishedVersionId</relationshipField>
+                            <relationshipType>ChildToParent</relationshipType>
+                            <targetEntity>ContentVersion</targetEntity>
+                        </relatedRules>
+                        <relationshipField>ContentDocumentId</relationshipField>
+                        <relationshipType>ChildToParent</relationshipType>
+                        <targetEntity>ContentDocument</targetEntity>
+                    </relatedRules>
+                    <relationshipField>LinkedEntityId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>ContentDocumentLink</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relatedRules>
+                        <isAscendingOrder>false</isAscendingOrder>
+                        <queryScope>Everything</queryScope>
+                        <recordLimit>10000</recordLimit>
+                        <recordLimitDist>2000</recordLimitDist>
+                        <relatedRules>
+                            <isAscendingOrder>false</isAscendingOrder>
+                            <queryScope>Everything</queryScope>
+                            <recordLimit>10000</recordLimit>
+                            <relationshipField>Product2Id</relationshipField>
+                            <relationshipType>ChildToParent</relationshipType>
+                            <targetEntity>Product2</targetEntity>
+                        </relatedRules>
+                        <relationshipField>LocationId</relationshipField>
+                        <relationshipType>ParentToChild</relationshipType>
+                        <targetEntity>ProductItem</targetEntity>
+                    </relatedRules>
+                    <relationshipField>LocationId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Location</targetEntity>
+                </relatedRules>
+                <relationshipField>WorkOrderId</relationshipField>
                 <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>ServiceAppointment</targetEntity>
+                <targetEntity>WorkOrderLineItem</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>ManagerId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relationshipField>LastModifiedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>10000</recordLimit>
                 <recordLimitDist>2000</recordLimitDist>
-                <relationshipField>ParentId</relationshipField>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relationshipField>Ordem__c</relationshipField>
                 <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>ServiceReport</targetEntity>
+                <targetEntity>Paragem_Ordem__c</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>ReportsToId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Contact</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>OwnerId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>AccountId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Account</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>KAM_Responsavel__c</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relationshipField>ContactId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>Contact</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
@@ -1823,6 +2350,14 @@
                     <relationshipField>PricebookEntryId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>PricebookEntry</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>ProductItemId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>ProductItem</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1850,25 +2385,17 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>10000</recordLimit>
-                    <relationshipField>Product2Id</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Product2</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>ProductItemId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>ProductItem</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
                     <relationshipField>LastModifiedById</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>Product2Id</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Product2</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -1911,48 +2438,7 @@
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <recordLimitDist>2000</recordLimitDist>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relationshipField>Ordem__c</relationshipField>
-                <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>Paragem_Ordem__c</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
@@ -1961,7 +2447,23 @@
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
                 </relatedRules>
-                <relationshipField>OwnerId</relationshipField>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relationshipField>CreatedById</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
                 <targetEntity>User</targetEntity>
             </relatedRules>
@@ -1969,116 +2471,6 @@
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>ServiceContractId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>ServiceContract</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <fldSvcBriefcaseRuleConfig>
-                        <shouldPrimeActions>true</shouldPrimeActions>
-                        <shouldPrimeForms>false</shouldPrimeForms>
-                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
-                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-                    </fldSvcBriefcaseRuleConfig>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>AssetId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Asset</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>AccountId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Account</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>BusinessHoursId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>BusinessHours</targetEntity>
-                </relatedRules>
-                <relationshipField>EntitlementId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>Entitlement</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>ParentId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Account</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>OwnerId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relationshipField>AccountId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>Account</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>CreatedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
@@ -2095,9 +2487,111 @@
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
                 </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
                 <relationshipField>Celula__c</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
                 <targetEntity>Celula__c</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <fldSvcBriefcaseRuleConfig>
+                    <shouldPrimeActions>true</shouldPrimeActions>
+                    <shouldPrimeForms>false</shouldPrimeForms>
+                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                </fldSvcBriefcaseRuleConfig>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>10000</recordLimit>
+                <recordLimitDist>2000</recordLimitDist>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <recordLimitDist>2000</recordLimitDist>
+                    <relationshipField>ServiceAppointmentId</relationshipField>
+                    <relationshipType>ParentToChild</relationshipType>
+                    <targetEntity>AssignedResource</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>WorkTypeId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>WorkType</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <fldSvcBriefcaseRuleConfig>
+                        <shouldPrimeActions>true</shouldPrimeActions>
+                        <shouldPrimeForms>false</shouldPrimeForms>
+                        <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
+                        <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
+                    </fldSvcBriefcaseRuleConfig>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>ParentRecordId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>WorkOrderLineItem</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>OwnerId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>CreatedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>ServiceTerritoryId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>ServiceTerritory</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>ContactId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Contact</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>10000</recordLimit>
+                    <relationshipField>AccountId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Account</targetEntity>
+                </relatedRules>
+                <relationshipField>ParentRecordId</relationshipField>
+                <relationshipType>ParentToChild</relationshipType>
+                <targetEntity>ServiceAppointment</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
@@ -2107,25 +2601,9 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>ContactId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Contact</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
                     <relationshipField>OwnerId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>AccountId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Account</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -2142,6 +2620,22 @@
                     <relationshipField>CreatedById</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>ContactId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Contact</targetEntity>
+                </relatedRules>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>AccountId</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>Account</targetEntity>
                 </relatedRules>
                 <relatedRules>
                     <isAscendingOrder>false</isAscendingOrder>
@@ -2180,30 +2674,6 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>LastModifiedById</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>User</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>AccountId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Account</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
-                    <relationshipField>ContactId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>Contact</targetEntity>
-                </relatedRules>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>2000</recordLimit>
                     <relationshipField>CreatedById</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
@@ -2212,13 +2682,21 @@
                     <isAscendingOrder>false</isAscendingOrder>
                     <queryScope>Everything</queryScope>
                     <recordLimit>2000</recordLimit>
-                    <relationshipField>OwnerId</relationshipField>
+                    <relationshipField>ManagerId</relationshipField>
                     <relationshipType>ChildToParent</relationshipType>
                     <targetEntity>User</targetEntity>
                 </relatedRules>
-                <relationshipField>ServiceContractId</relationshipField>
+                <relatedRules>
+                    <isAscendingOrder>false</isAscendingOrder>
+                    <queryScope>Everything</queryScope>
+                    <recordLimit>2000</recordLimit>
+                    <relationshipField>LastModifiedById</relationshipField>
+                    <relationshipType>ChildToParent</relationshipType>
+                    <targetEntity>User</targetEntity>
+                </relatedRules>
+                <relationshipField>OwnerId</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>ServiceContract</targetEntity>
+                <targetEntity>User</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
@@ -2275,75 +2753,16 @@
             <targetEntity>WorkOrder</targetEntity>
         </relatedRules>
         <relatedRules>
-            <fldSvcBriefcaseRuleConfig>
-                <shouldPrimeActions>true</shouldPrimeActions>
-                <shouldPrimeForms>false</shouldPrimeForms>
-                <shouldPrimeLwcsWithContext>true</shouldPrimeLwcsWithContext>
-                <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-            </fldSvcBriefcaseRuleConfig>
             <isAscendingOrder>false</isAscendingOrder>
             <queryScope>Everything</queryScope>
             <recordLimit>2000</recordLimit>
             <relatedRules>
-                <fldSvcBriefcaseRuleConfig>
-                    <shouldPrimeActions>true</shouldPrimeActions>
-                    <shouldPrimeForms>false</shouldPrimeForms>
-                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
-                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-                </fldSvcBriefcaseRuleConfig>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relationshipField>AssetId</relationshipField>
+                <relationshipField>LastModifiedById</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>Asset</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>OrderId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>Order</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <fldSvcBriefcaseRuleConfig>
-                    <shouldPrimeActions>true</shouldPrimeActions>
-                    <shouldPrimeForms>false</shouldPrimeForms>
-                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
-                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-                </fldSvcBriefcaseRuleConfig>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <recordLimitDist>2000</recordLimitDist>
-                <relationshipField>ParentRecordId</relationshipField>
-                <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>ServiceAppointment</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <fldSvcBriefcaseRuleConfig>
-                    <shouldPrimeActions>true</shouldPrimeActions>
-                    <shouldPrimeForms>false</shouldPrimeForms>
-                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
-                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-                </fldSvcBriefcaseRuleConfig>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <recordLimitDist>2000</recordLimitDist>
-                <relationshipField>ParentWorkOrderLineItemId</relationshipField>
-                <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>WorkOrderLineItem</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <recordLimitDist>2000</recordLimitDist>
-                <relationshipField>RelatedRecordId</relationshipField>
-                <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>SkillRequirement</targetEntity>
+                <targetEntity>User</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
@@ -2357,9 +2776,33 @@
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relationshipField>Product2Id</relationshipField>
+                <relationshipField>ManagerId</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>Product2</targetEntity>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relationshipField>OwnerId</relationshipField>
+            <relationshipType>ChildToParent</relationshipType>
+            <targetEntity>User</targetEntity>
+        </relatedRules>
+        <relatedRules>
+            <isAscendingOrder>false</isAscendingOrder>
+            <queryScope>Everything</queryScope>
+            <recordLimit>2000</recordLimit>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>OperatingHoursId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>OperatingHours</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>ParentTerritoryId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>ServiceTerritory</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
@@ -2370,103 +2813,104 @@
                 <targetEntity>User</targetEntity>
             </relatedRules>
             <relatedRules>
-                <fldSvcBriefcaseRuleConfig>
-                    <shouldPrimeActions>true</shouldPrimeActions>
-                    <shouldPrimeForms>false</shouldPrimeForms>
-                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
-                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-                </fldSvcBriefcaseRuleConfig>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relationshipField>ParentWorkOrderLineItemId</relationshipField>
+                <relationshipField>CreatedById</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>WorkOrderLineItem</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <fldSvcBriefcaseRuleConfig>
-                    <shouldPrimeActions>true</shouldPrimeActions>
-                    <shouldPrimeForms>false</shouldPrimeForms>
-                    <shouldPrimeLwcsWithContext>false</shouldPrimeLwcsWithContext>
-                    <shouldPrimeServiceDocuments>false</shouldPrimeServiceDocuments>
-                </fldSvcBriefcaseRuleConfig>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>2000</recordLimit>
-                <relationshipField>WorkOrderId</relationshipField>
-                <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>WorkOrder</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <recordLimitDist>2000</recordLimitDist>
-                <relationshipField>ParentId</relationshipField>
-                <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>ServiceReport</targetEntity>
+                <targetEntity>User</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relationshipField>WorkTypeId</relationshipField>
+                <relationshipField>OwnerId</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>WorkType</targetEntity>
-            </relatedRules>
-            <relatedRules>
-                <isAscendingOrder>false</isAscendingOrder>
-                <queryScope>Everything</queryScope>
-                <recordLimit>10000</recordLimit>
-                <recordLimitDist>2000</recordLimitDist>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <relatedRules>
-                        <isAscendingOrder>false</isAscendingOrder>
-                        <queryScope>Everything</queryScope>
-                        <recordLimit>10000</recordLimit>
-                        <relationshipField>LatestPublishedVersionId</relationshipField>
-                        <relationshipType>ChildToParent</relationshipType>
-                        <targetEntity>ContentVersion</targetEntity>
-                    </relatedRules>
-                    <relationshipField>ContentDocumentId</relationshipField>
-                    <relationshipType>ChildToParent</relationshipType>
-                    <targetEntity>ContentDocument</targetEntity>
-                </relatedRules>
-                <relationshipField>LinkedEntityId</relationshipField>
-                <relationshipType>ParentToChild</relationshipType>
-                <targetEntity>ContentDocumentLink</targetEntity>
+                <targetEntity>User</targetEntity>
             </relatedRules>
             <relatedRules>
                 <isAscendingOrder>false</isAscendingOrder>
                 <queryScope>Everything</queryScope>
                 <recordLimit>2000</recordLimit>
-                <relatedRules>
-                    <isAscendingOrder>false</isAscendingOrder>
-                    <queryScope>Everything</queryScope>
-                    <recordLimit>10000</recordLimit>
-                    <recordLimitDist>2000</recordLimitDist>
-                    <relatedRules>
-                        <isAscendingOrder>false</isAscendingOrder>
-                        <queryScope>Everything</queryScope>
-                        <recordLimit>10000</recordLimit>
-                        <relationshipField>Product2Id</relationshipField>
-                        <relationshipType>ChildToParent</relationshipType>
-                        <targetEntity>Product2</targetEntity>
-                    </relatedRules>
-                    <relationshipField>LocationId</relationshipField>
-                    <relationshipType>ParentToChild</relationshipType>
-                    <targetEntity>ProductItem</targetEntity>
-                </relatedRules>
-                <relationshipField>LocationId</relationshipField>
+                <relationshipField>SchedulingConstraintId</relationshipField>
                 <relationshipType>ChildToParent</relationshipType>
-                <targetEntity>Location</targetEntity>
+                <targetEntity>SchedulingConstraint</targetEntity>
             </relatedRules>
-            <relationshipField>ParentRecordId</relationshipField>
+            <relationshipField>ServiceTerritoryId</relationshipField>
             <relationshipType>ChildToParent</relationshipType>
-            <targetEntity>WorkOrderLineItem</targetEntity>
+            <targetEntity>ServiceTerritory</targetEntity>
+        </relatedRules>
+        <relatedRules>
+            <isAscendingOrder>false</isAscendingOrder>
+            <queryScope>Everything</queryScope>
+            <recordLimit>2000</recordLimit>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>LastModifiedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>OwnerId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>CreatedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>ParentId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>Account</targetEntity>
+            </relatedRules>
+            <relationshipField>AccountId</relationshipField>
+            <relationshipType>ChildToParent</relationshipType>
+            <targetEntity>Account</targetEntity>
+        </relatedRules>
+        <relatedRules>
+            <isAscendingOrder>false</isAscendingOrder>
+            <queryScope>Everything</queryScope>
+            <recordLimit>2000</recordLimit>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>ManagerId</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>CreatedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relatedRules>
+                <isAscendingOrder>false</isAscendingOrder>
+                <queryScope>Everything</queryScope>
+                <recordLimit>2000</recordLimit>
+                <relationshipField>LastModifiedById</relationshipField>
+                <relationshipType>ChildToParent</relationshipType>
+                <targetEntity>User</targetEntity>
+            </relatedRules>
+            <relationshipField>LastModifiedById</relationshipField>
+            <relationshipType>ChildToParent</relationshipType>
+            <targetEntity>User</targetEntity>
         </relatedRules>
         <targetEntity>ServiceAppointment</targetEntity>
     </briefcaseRules>

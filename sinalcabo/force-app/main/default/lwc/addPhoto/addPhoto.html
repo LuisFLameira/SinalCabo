@@ -1,0 +1,13 @@
+<template>
+	<div class={containerClass} onphotobusy={handlePhotoBusy}>
+		<div class="content-area">
+			<c-image-capture
+				record-id={recordId}
+				object-api-name={objectApiName}
+				images-name={imagesName}
+				skip-capture-metadata={skipCaptureMetadata}
+				onimagesuploaded={handleImagesUploaded}
+			></c-image-capture>
+		</div>
+	</div>
+</template>

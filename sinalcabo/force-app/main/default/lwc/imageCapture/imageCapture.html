@@ -1,0 +1,35 @@
+<template>
+  <div class={shellClass}>
+    <c-image-selector
+      if:false={isImageSelected}
+      all-images-data={allImagesData}
+      use-camera-only={useCameraOnly}
+      hide-upload-button={deferUpload}
+      onselectimages={handleImagesSelected}
+      ondelete={handleDeleteImage}
+      onannotateimage={handleAnnotateImage}
+      onpreviewopen={handlePreviewOpen}
+      onuploadrequest={handleUploadRequested}
+    ></c-image-selector>
+    <c-image-annotate
+      if:true={isImageSelected}
+      image-info={selectedImageInfo}
+      onsave={handleSaveAnnotatedImage}
+      ondiscard={handleImageDiscarded}
+      ondelete={handleDeleteImage}
+    ></c-image-annotate>
+  </div>
+
+  <c-toast-message
+    if:true={shouldShowToast}
+    message={toastMessage}
+    type={toastType}
+    onclose={hideToast}
+  ></c-toast-message>
+
+  <c-loading-spinner
+    if:true={isUploading}
+    loading-message="Uploading..."
+  ></c-loading-spinner>
+  <c-loading-spinner if:true={isReading} loading-message=""></c-loading-spinner>
+</template>

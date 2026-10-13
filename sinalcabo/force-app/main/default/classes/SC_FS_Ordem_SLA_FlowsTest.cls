@@ -1,6 +1,8 @@
 /**
- * Testa os cinco flows de SLA da F6b: arranque, fecho do técnico pela ordem, fecho do
- * técnico pela marcação, conclusão dos milestones e paragem.
+ * Testa cinco dos seis flows de SLA da F6b: arranque, fecho do técnico pela ordem, fecho do
+ * técnico pela marcação, conclusão dos milestones e paragem. Falta o SC_FS_Ordem_SLA_Em_Risco,
+ * que só notifica e manda email a partir de uma caixa carimbada pela plataforma: prova-se a
+ * escrever a caixa à mão, e está registado em docs/F6b-entitlements.md.
  *
  * Porque há métodos com SeeAllData: o encaminhamento de SLA vive numa custom metadata que
  * aponta para Ids de tipo de trabalho, de direito de serviço e de horário. Direitos de

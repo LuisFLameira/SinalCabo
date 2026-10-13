@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Image Capture Kit: generic Add Photo Screen Action for any record.</description>
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Add Photo</masterLabel>
+    <targets>
+        <target>lightning__RecordAction</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordAction">
+            <actionType>ScreenAction</actionType>
+        </targetConfig>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="imagesName" type="String" label="File name prefix" description="Optional. Uploaded files are named Prefix_1, Prefix_2, ..." />
+            <property name="skipCaptureMetadata" type="Boolean" default="false" label="Skip capture date/GPS" description="Tick if the org does not have Image_DateTime__c / Image_Geolocation__c on ContentVersion." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

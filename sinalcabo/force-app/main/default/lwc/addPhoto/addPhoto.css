@@ -1,0 +1,32 @@
+/*
+ * Screen Action fill. Do not use 100vh — the mobile app chrome already
+ * occupies the top of the window.
+ * https://developer.salesforce.com/docs/platform/lwc/guide/create-components-css.html
+ */
+:host {
+	display: block;
+	height: 100%;
+	min-height: 0;
+}
+
+.container {
+	height: 100%;
+	min-height: 0;
+}
+
+.content-area {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+	overflow: hidden;
+	padding-bottom: var(--slds-g-spacing-4, var(--lwc-spacingMedium, 1rem));
+}
+
+c-image-capture {
+	display: block;
+	flex: 1 1 auto;
+	min-height: 0;
+	height: 100%;
+	width: 100%;
+}

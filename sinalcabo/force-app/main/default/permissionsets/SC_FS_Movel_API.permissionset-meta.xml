@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>API Enabled para o tecnico externo usar a app movel de Field Service. Requisito de membro de site Experience Cloud. Criado 22/09/2026 para o teste do Contractor.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>SC FS Movel API</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ApiEnabled</name>
+    </userPermissions>
+</PermissionSet>

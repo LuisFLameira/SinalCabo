@@ -1,0 +1,193 @@
+<template>
+	<!-- HTML capture opens the device camera. lightning-input type=file has no capture API.
+	     https://developer.salesforce.com/docs/platform/lightning-component-reference/guide/lightning-input.html -->
+	<template lwc:if={useCameraOnly}>
+		<input
+			type="file"
+			accept="image/*"
+			class="slds-hide"
+			data-id="camera-input"
+			onchange={handleFilesSelected}
+		/>
+	</template>
+
+	<!-- No images selected screen -->
+	<div
+		if:true={noImagesSelected}
+		class="slds-grid slds-grid_vertical slds-grid_vertical-align-center slds-grid_align-center"
+	>
+		<span class="slds-icon_container slds-icon-utility-image" title="Image Icon">
+			<svg class="large-icon slds-icon slds-icon-text-light" aria-hidden="true">
+				<use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#image"></use>
+			</svg>
+			<span class="slds-assistive-text">Image Icon</span>
+		</span>
+
+		<div class="text-container slds-align_absolute-center slds-var-p-around_medium">
+			<span class="slds-text-heading_medium">{emptyStateTitle}</span>
+		</div>
+
+		<template lwc:if={useCameraOnly}>
+			<button type="button" class="slds-button slds-button_brand" onclick={handleTakePhoto}>
+				Take Photo
+			</button>
+		</template>
+		<template lwc:else>
+			<!-- Insert empty character in the label to compensate on a different behavior of the component between Android and iOS -->
+			<lightning-input
+				type="file"
+				accept="image/*"
+				multiple
+				label="&zwnj;"
+				onchange={handleFilesSelected}
+			>
+			</lightning-input>
+		</template>
+	</div>
+
+	<!-- Some images selected screen -->
+	<div if:true={someImagesSelected} class="page">
+		<!-- Header -->
+		<div class="section header">
+			<div class="header-content slds-grid">
+				<div
+					class="slds-var-p-around_small slds-col_bump-right"
+					style="margin-top: auto; margin-bottom: auto"
+				>
+					<span>{totalSelectedImages} {imageText}</span>
+				</div>
+				<div class="slds-var-p-around_small">
+					<template lwc:if={useCameraOnly}>
+						<button type="button" class="slds-button slds-button_brand" onclick={handleTakePhoto}>
+							Take Photo
+						</button>
+					</template>
+					<template lwc:else>
+						<!-- Insert empty character in the label to compensate on a different behavior of the component between Android and iOS -->
+						<lightning-input
+							type="file"
+							accept="image/*"
+							multiple
+							label="&zwnj;"
+							onchange={handleFilesSelected}
+						>
+						</lightning-input>
+					</template>
+				</div>
+			</div>
+		</div>
+		<!-- Selected Images Preview -->
+		<div data-id="images-list-container" class="section content">
+			<div class="slds-grid slds-wrap slds-var-p-right_small slds-var-p-bottom_small">
+				<template for:each={allImagesData} for:item="item">
+					<div
+						key={item.id}
+						data-id={item.id}
+						onclick={handleImageSelectedForPreview}
+						class="square slds-col slds-var-p-left_small slds-var-p-top_small slds-size_1-of-3"
+					>
+						<img src={item.data} />
+						<div class="pencil-icon">
+							<span
+								class="slds-icon_container slds-icon-utility-edit"
+								title="Pencil Icon"
+							>
+								<svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+									<use
+										xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#edit"
+									></use>
+								</svg>
+								<span class="slds-assistive-text">Pencil Icon</span>
+							</span>
+						</div>
+					</div>
+				</template>
+			</div>
+		</div>
+		<!-- Footer -->
+		<template lwc:if={showUploadButton}>
+			<div class="section footer" data-id="upload-footer">
+				<div class="footer-content slds-grid slds-var-p-around_small">
+					<button
+						onclick={handleUploadClicked}
+						type="button"
+						class="slds-button slds-button_outline-brand slds-col slds-button_stretch"
+					>
+						<label>Add to Record</label>
+					</button>
+				</div>
+			</div>
+		</template>
+	</div>
+
+	<!-- Image was selected to be previewed -->
+	<div if:true={isPreviewingImage} class="page page_overlay">
+		<!-- Header -->
+		<div class="section header" data-id="preview-header">
+			<div class="header-content slds-grid">
+				<div
+					class="slds-var-p-around_small slds-col_bump-right"
+					style="margin-top: auto; margin-bottom: auto"
+				>
+					<lightning-button
+						label="Back to Gallery"
+						title="Back to Gallery"
+						onclick={backToPreviewAllImages}
+						icon-name="utility:chevronleft"
+						icon-position="left"
+						class="slds-m-left_x-small"
+						variant="neutral"
+						style="font-size: 1rem"
+					></lightning-button>
+				</div>
+				<div class="slds-var-p-around_small" style="margin-top: auto; margin-bottom: auto">
+					<button
+						onclick={handleRemoveClicked}
+						class="slds-button slds-button_icon"
+						style="color: #0176d3"
+						title="Remove image"
+					>
+						<svg
+							class="slds-button__icon"
+							style="width: 1.25rem; height: 1.25rem"
+							aria-hidden="true"
+						>
+							<use
+								xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#delete"
+							></use>
+						</svg>
+						<span class="slds-assistive-text">Remove image</span>
+					</button>
+				</div>
+			</div>
+		</div>
+		<!-- Preview Image -->
+		<div
+			data-id="preview-container"
+			class="section content"
+			style="background-color: #e5e5e5; justify-content: center"
+		>
+			<c-image-info-viewer
+				data-id="image-info-viewer"
+				image-to-preview={previewImage}
+				max-height={maxHeightForPreview}
+				max-width={pageWidth}
+				onrendered={handlePreviewScreenRendered}
+				style="display: table; max-height: inherit"
+			>
+			</c-image-info-viewer>
+		</div>
+		<!-- Footer -->
+		<div class="section footer" data-id="preview-footer">
+			<div class="footer-content slds-grid slds-var-p-around_small">
+				<button
+					onclick={handleImageSelectedForAnnotation}
+					type="button"
+					class="slds-button slds-button_outline-brand slds-col slds-button_stretch"
+				>
+					<label>Edit Image</label>
+				</button>
+			</div>
+		</div>
+	</div>
+</template>
