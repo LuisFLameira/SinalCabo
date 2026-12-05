@@ -1,0 +1,5 @@
+# Salesforce CLI local cache (repository root)
+.sf/
+
+# Local operational snapshot (not versioned)
+docs/PROJECT_STATUS.md

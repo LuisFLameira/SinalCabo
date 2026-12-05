@@ -1,10 +1,19 @@
 # PROJECT_CONTEXT.md
 
+> **SUPERSEDED a 06/11/2026 — não atualizar aqui.** A cópia canónica está em `SinalCabo/docs/PROJECT_CONTEXT.md` (fora deste repositório Git). Este ficheiro fica só como referência histórica; o repositório não deve manter contexto próprio.
+
 > Persistent technical context for coding agents and Salesforce Technical Architects working on the SinalCabo repository.
 >
 > Consolidated from the local Salesforce DX source and the SinalCabo Field Service documentation available in Google Drive.
 >
 > This is a point-in-time context snapshot. It is not, by itself, formal approval of the architecture or of any implementation found in the repository.
+
+> **Responsibility:** stable project context and classified history live here.
+> The latest local operational snapshot, reported priorities/actions, current
+> directions/open points and source-sync limits live in [PROJECT_STATUS](PROJECT_STATUS.md).
+> Historical sections below must not be read as a current action tracker.
+> AS-BUILT technical evidence has its own declared source baseline; follow the
+> shared AGENTS bootstrap to locate it. Git is not deployment/runtime evidence.
 
 ## Governance and Classification Rules
 
@@ -14,7 +23,7 @@ Every statement should be interpreted using these labels:
 - **SinalCabo Fact:** Project-specific business or system behaviour supported by evidence.
 - **Confirmed Decision:** Explicitly recorded as decided/confirmed in the Decision Log or directly approved by the appropriate client/decision owner.
 - **Working Direction:** Current preferred design, still requiring confirmation, detailed design or production validation.
-- **Repository Fact:** Confirmed in local source. It proves implementation or metadata existence only.
+- **Repository Fact:** Confirmed in local source at an identified ref/commit. It proves versioned source or metadata existence only, not deployment or runtime.
 - **PoC Only:** Implemented or tested to obtain evidence; not an approved production architecture.
 - **Assumption:** Unconfirmed hypothesis.
 - **Open Point:** Unresolved business, technical or scope decision.
@@ -37,7 +46,7 @@ Rules for future agents:
 - Explicitly access or refresh the SinalCabo Google Drive folder whenever current decisions, open points, recent meeting outcomes or scope status are material to a task.
 - Do not assume that the Drive content has been synchronized into the repository.
 - Do not assume that this file reflects decisions made after its consolidation date.
-- When Drive access is unavailable, treat this file only as a point-in-time local snapshot.
+- When Drive access is unavailable, use PROJECT_STATUS and its Last Source Sync for the latest local operational snapshot; this file retains stable context and history.
 - Record any material conflict between this file, current Drive documents, the repository and an authenticated org.
 - Do not silently promote a newer-looking document to decision authority; verify its status and decision evidence.
 
@@ -45,7 +54,18 @@ Rules for future agents:
 
 **Last consolidated:** 2026-09-17.
 
-Refresh this document after any of the following:
+**Last governance reconciliation:** 2026-10-01. Original consolidation retained;
+operational directions reconciled through PROJECT_STATUS, without refreshing
+Salesforce runtime evidence or rewriting historical technical sections.
+
+**Official-documentation check:** 2026-10-20. Salesforce Standard notes added
+to §6, §7, §8, §10, §16 and §20 (Winter '27 docs, read via the
+`sf-field-service` skill; NOT TESTED in any SinalCabo org). This check changes
+no decision, Last consolidated date or PROJECT_STATUS Last Source Sync.
+
+Update stable context when materially changed; maintain volatile priorities,
+actions, open points, PoC status and next steps in PROJECT_STATUS. Relevant
+triggers for reconciliation include:
 
 - A decision is formally confirmed.
 - A previous decision is superseded or rejected.
@@ -64,7 +84,7 @@ Maintenance rules:
   3. the current repository;
   4. deployment/test evidence;
   5. authenticated org state when relevant and when an explicit target org is available.
-- Update the consolidation date whenever the document is materially refreshed.
+- Record the reconciliation date separately when preserving the historical consolidation; update Last consolidated only for a new consolidated snapshot.
 - Preserve superseded decisions where they are needed to prevent regression to an obsolete design.
 - Do not erase unresolved conflicts merely because one implementation already exists.
 - Do not treat this file as the original evidence for a decision.
@@ -166,7 +186,7 @@ Full replacement of PHC, full RRT replication, unapproved writes to NOS platform
 - **Confirmed Decision:** PHC remains authoritative for ERP article identity, confirmed/financial stock, valuation and ERP documents.  
   **Evidence:** Project Cheat Sheet, Cold Start baseline dated 2026-09-17; TO-BE Validation & Demo meeting dated 2026-09-17.
 - **SinalCabo Fact:** NOS/NetGuard/PNI remain authoritative for their external work and state data.
-- **Open Point:** RRT/IDR2 remains an upstream project/preparation domain whose integration and Phase 1 scope are unresolved.
+- **Historical Open Point:** RRT/IDR2 was an unresolved Phase 1 scope gate. The later TO-BE baseline proposal excludes its integral integration/management from this phase; see PROJECT_STATUS §4, TB-02 (topic, section/date and state), without assuming global implementation approval.
 
 ## Current repository implementation
 
@@ -330,6 +350,7 @@ Availability:
 
 - **Salesforce Standard:** Operating Hours and Holidays provide base availability.
 - **PoC Evidence:** The tested Resource Absence required `Approved=true` to affect scheduling availability and appear on the Gantt.
+- **Salesforce Standard — official docs (Winter '27, read 2026-10-20 via `sf-field-service`; NOT TESTED in any SinalCabo org):** `FSL__Approved__c` only gates Gantt and scheduling when *Activate approval confirmation on resource absences* is enabled; the field defaults to false (VERIFIED). The PoC result is setting-dependent, not universal behaviour; record the setting value per environment.
 - **Working Direction:** Rotating piquete should not be represented by continually rewriting base Operating Hours.
 
 # 7. Mobile and Offline Architecture
@@ -363,11 +384,18 @@ Mobile acceptance must cover:
 - Actual licence and permission behaviour.
 - Photo/file evidence and storage constraints.
 
+**Salesforce Standard — official docs (Winter '27, read 2026-10-20 via `sf-field-service`; NOT TESTED in any SinalCabo org):**
+
+- Field Service Mobile Flows cannot depend on Apex or record triggers and support neither fault connectors nor paused flows; offline, each Create/Update/Delete is a separate transaction (VERIFIED). Flows writing both Service Appointment and Work Order (Start/Close) are therefore not atomic; partial-sync states need explicit design and testing.
+- Flows in Field Service Mobile Settings are primed; records they reference are not (VERIFIED).
+- The Inventory tab is not available offline; at most 1,000 products are listed/primed (VERIFIED). With `ENABLE_MULTIPLE_LOCATIONS`, at most 10 Locations per location type, and Add/Add All disappear from Product Required (UNVERIFIED excerpt). Relevant to the multiple-Location PoC below and OP-TB-18.
+- Offline sync conflict resolution is not described in official documentation (UNVERIFIED); J-007 must be closed by device testing.
+
 ## Multiple inventory Location PoC
 
-**PoC Evidence:** Multiple inventory Locations were validated on a real Salesforce Field Service Mobile Android device using `ENABLE_MULTIPLE_LOCATIONS` and a parent/direct-child Location hierarchy.
+**Reported PoC Evidence / unresolved source conflict:** this historical consolidation reports later Android success with `ENABLE_MULTIPLE_LOCATIONS` and parent/direct-child Locations. The PoC report and Discovery Delta available from 2026-09-17 retain a blocker/investigation. Environment, date, configuration and reproducible steps of the later success were not re-established in the 2026-10-01 reconciliation. See PROJECT_STATUS §7 and its original-source links; do not treat this paragraph as independently verified runtime proof.
 
-This proves only that:
+The reported success, if reconciled with its original execution evidence, would support only that:
 
 - The mobile application can expose/select multiple eligible inventory Locations under the tested configuration.
 - The parent/direct-child Location hierarchy can participate in the tested visibility pattern.
@@ -384,7 +412,9 @@ It does not prove:
 - Concurrency or insufficient-stock behaviour.
 - Android/iOS parity.
 
-The earlier conclusion that multiple Location visibility was unavailable is superseded by this later device validation. The broader subcontractor architecture remains open.
+The earlier blocker and the reported later success may reflect progression;
+their reconciliation remains open. Neither establishes the final shared
+subcontractor architecture, stock ownership or offline completeness.
 
 # 8. Inventory and Material Consumption
 
@@ -419,6 +449,12 @@ Serialized inventory:
 
 - **Working Direction / PoC Gate:** Use ProductItem, SerializedProduct, ProductConsumed and ProductConsumedState for unit-level traceability.
 - Exact scan/search, offline retry, duplicate serial, wrong Location and PHC integration behaviour remain unproven.
+
+**Salesforce Standard — official docs (Winter '27, read 2026-10-20 via `sf-field-service`; NOT TESTED in any SinalCabo org):**
+
+- `SerializedProduct` and `ProductConsumedState` are Serialized Inventory V2 objects (VERIFIED). Where V2 is enabled in Setup was not found (UNKNOWN). V1 and V2 cannot be mixed in one transfer or consumption (UNVERIFIED).
+- Standard mobile consumption of a serialized product creates ProductConsumed **without a serial** (VERIFIED). Unit-level traceability (TB-05) needs a complementary scan → `ProductConsumedState` path; in offline LWC, Apex returns empty, so GraphQL/UI API is required. Input to OP-TB-19.
+- Deleting ProductConsumed for serialized products requires Modify All, consistent with the append-only correction direction.
 
 # 9. Material Returns
 
@@ -474,6 +510,11 @@ Current limitations:
 
 These are implemented designs, not proof of an approved SLA architecture.
 
+**Salesforce Standard — official docs (Winter '27, read 2026-10-20 via `sf-field-service`; NOT TESTED in any SinalCabo org):**
+
+- Work Order milestones are `EntityMilestone`. `WorkOrder.IsStopped` and `StopStartDate` require *Enable stopped time and actual elapsed time* in Entitlement Settings (VERIFIED); `SC_FS_Ordem_Paragem` depends on it.
+- No native link is documented between the milestone and Service Appointment `EarliestStartTime`/`DueDate` (VERIFIED absence). If TE must drive scheduling, automation is required (INFERRED).
+
 **Known risk:** `SC_FS_SLA_OT__mdt` records contain environment-specific Work Type, Entitlement and Business Hours IDs. The mapping is not portable as currently represented.
 
 **Open Point:** Authoritative Work Type/SLA matrix, effective dates, contracting Account, Entitlement records, calendars, pause rules, penalties and process-version migration.
@@ -528,12 +569,14 @@ Current terminology:
 
 Historical TEQ/TSE terminology must not be reintroduced without contractual confirmation.
 
-**Working Direction:**
+**Historical Working Direction — original consolidation:**
 
 1. Authoritative assignment/start event begins TE.
 2. Technical completion ends TE.
 3. Awaiting-cadastro transition starts TEC.
-4. Cadastro delivery ends TEC.
+4. Cadastro delivery was described here as ending TEC; the later baseline
+   proposal leaves termination versus suspension until acceptance OPEN.
+   See PROJECT_STATUS §4, TB-04 (TEC/cadastro, section/date and state).
 5. Pause/resume preserves accumulated time unless the approved rules state otherwise.
 
 Repository timestamps include:
@@ -646,7 +689,11 @@ No integration implementation was identified.
 **Confirmed Decision:** Mass manual Work Order creation is not accepted as the target replacement for high-volume RRT project control.  
 **Evidence:** Decision Log D-203; explicit client challenge recorded in the TO-BE Validation & Demo meeting dated 2026-09-17.
 
-**Open Point:** Phase 1 RRT/IDR2 scope and API availability.
+**Historical Open Point:** Phase 1 scope/API availability. Superseded as a
+phase gate in the later proposed baseline: RRT is outside this phase, with
+possible future interface investigation. See PROJECT_STATUS §4, TB-02. The
+rejection of a definitive mass-manual target remains distinct from the
+proposed manual fallback for this phase.
 
 ## NetGuard outbound updates
 
@@ -680,7 +727,10 @@ Distinct concepts include:
 
 **Evidence:** Decision Log D-239 and D-251; Contracts, SLA, Billing, States & Territory Reconciliation meeting dated 2026-09-11.
 
-**Open Scope Gate:** Auto import/reconciliation requires:
+**Historical scope gate / prerequisites:** the later TO-BE proposed baseline
+includes direct auto import (state, rubric and units, no monetary values),
+conditioned on validation and operational prerequisites; see PROJECT_STATUS
+§4, TB-10. The historical prerequisite list remains useful:
 
 - Canonical import template.
 - Source mapping.
@@ -705,6 +755,11 @@ Distinct concepts include:
 - Secrets are not stored in source.
 
 These facts do not prove an approved production sharing model.
+
+**Salesforce Standard — official docs (Winter '27, read 2026-10-20 via `sf-field-service`; NOT TESTED in any SinalCabo org):**
+
+- Managed package installation sets Work Order, WOLI and Service Appointment OWD to Public Read/Write (VERIFIED). Source declares Private; check the target org after each install/upgrade. Package permission sets are auto-updated and must not be edited.
+- Salesforce Architects describes three contractor patterns, each with its own sharing model; the Dispatcher agent does not support contractors (VERIFIED). Input to the contractor licence and employer-isolation open points; licences remain AE/Order Form only.
 
 Required personas include:
 
@@ -768,7 +823,11 @@ Only decisions with explicit evidence are retained here.
 - **PHC stock acknowledgement is not evidence that a Work Order was included in an auto or remunerated.**  
   Evidence: Decision Log D-239 and D-251; Contracts/SLA/Billing session dated 2026-09-11.
 
-## Current Working Directions
+## Historical Working Directions — 2026-09-17 consolidation
+
+Current reported directions and their decision state are in PROJECT_STATUS §4.
+The list below preserves the earlier design understanding; it is not current
+implementation authority or an active-priority list.
 
 - Manual dispatch as MVP.
 - Advanced optimization deferred.
@@ -787,7 +846,11 @@ Only decisions with explicit evidence are retained here.
 - Exact coordinates consumed from NOS if/when structured fields become available.
 - Stable canonical template if auto import is approved.
 
-## Implemented / PoC Designs Not Yet Approved
+## Historical Implemented / PoC Designs Not Yet Approved
+
+This is a historical catalogue of repository/PoC reports, not live org or
+current PoC status. Consult PROJECT_STATUS §6–7 and baseline-specific AS-BUILT
+for conflicts and technical evidence.
 
 - NOS API polling cadence and detailed mappings.
 - PNI upload and upsert implementation.
@@ -804,7 +867,7 @@ Only decisions with explicit evidence are retained here.
 - Cell text extraction and coordinate propagation.
 - Resource Absence behaviour demonstrated with `Approved=true`.
 - Initial Crew-owned inventory test.
-- Validated Android multiple-inventory-Location visibility using `ENABLE_MULTIPLE_LOCATIONS` and parent/direct-child Locations.
+- Reported Android multiple-inventory-Location success; original-source conflict remains unreconciled (see §7 and PROJECT_STATUS §7).
 - Any AI-generated configuration or implementation without matching decision evidence.
 
 # 18. Assumptions
@@ -823,6 +886,11 @@ Revalidate before implementation:
 - Environment-specific reference data can be reproduced safely.
 
 # 19. Open Architectural Decisions
+
+Historical decision register retained from the consolidation. PROJECT_STATUS
+§4–5 owns current reported open points and later proposals. In particular,
+RRT, centre derivation and auto scope were reframed by TB-02/TB-10/TB-11;
+remaining exceptions and gates must not be treated as globally approved.
 
 - OT → subwork → visit → resource cardinality.
 - WOLI, child Work Order or another record for autonomous components.
@@ -862,7 +930,7 @@ Revalidate before implementation:
 - PNI snapshots can lose transient transitions.
 - NetGuard is read-only and creates dual entry.
 - Exact intervention coordinates are unavailable.
-- Multiple inventory Location visibility is proven, but shared ownership, sharing, offline priming and reconciliation are not.
+- Multiple inventory Location visibility has conflicting blocker/later-success reports; no reconciled proof or shared-ownership/offline acceptance is established here.
 - Crew-based stock inheritance is not established by the multiple-Location PoC.
 - Offline stock conflicts can produce temporary divergence.
 - PHC balance snapshots require watermark and replay protection.
@@ -871,8 +939,14 @@ Revalidate before implementation:
 - Rich media creates storage, sync and retention risk.
 - January 2027 is a historical target, not a commitment without an approved baseline.
 - CRM and Field Service share the org; unrelated CRM metadata must not be changed casually.
+- **Salesforce Standard (official docs, 2026-10-20, VERIFIED; NOT TESTED in any SinalCabo org):** Metadata API covers only FieldServiceSettings, Flow, Skill and TimeSheetTemplate; Scheduling Policies, Work Rules, Service Objectives and polygons are data, and FieldServiceMobileSettings is an sObject. Environment promotion needs data migration or manual steps — the same portability concern as `SC_FS_SLA_OT__mdt`.
+- **Salesforce Standard (official docs, 2026-10-20, VERIFIED):** the Dispatcher Console is now the Classic Dispatch Console; the Scheduling Console (LWC) is built to replace it, with no published retirement date. Which console the MVP targets for D-198/TB-08 is UNKNOWN.
 
-# 21. Current PoC / Demo Functionality
+# 21. Historical PoC / Demo Functionality — 2026-09-17 consolidation
+
+Retained for traceability only. Current reported PoC priorities/status live
+in PROJECT_STATUS; source presence and historical reports do not establish
+activation, acceptance or current runtime.
 
 Present in local source or supported by PoC evidence:
 
@@ -890,7 +964,7 @@ Present in local source or supported by PoC evidence:
 - SLA risk/breach automation.
 - Resource Absence availability test.
 - Crew-owned inventory test.
-- Android multiple-inventory-Location selection using `ENABLE_MULTIPLE_LOCATIONS`.
+- Reported Android multiple-inventory-Location selection, subject to the unresolved source conflict in §7.
 - Dispatcher-oriented list views and field sets.
 
 Still unapproved or unproven:
@@ -967,7 +1041,7 @@ A coding agent must not assume that:
 - Reusable returns immediately increase Salesforce stock.
 - Reusable A-references are aliases.
 - Service Crew membership grants access to company stock.
-- The successful multiple-Location PoC proves shared subcontractor inventory.
+- The reported, unreconciled multiple-Location success proves shared subcontractor inventory.
 - `ENABLE_MULTIPLE_LOCATIONS` proves production sharing or offline priming.
 - Parent/direct-child Location visibility determines stock ownership.
 - Every technician owns individual stock.
