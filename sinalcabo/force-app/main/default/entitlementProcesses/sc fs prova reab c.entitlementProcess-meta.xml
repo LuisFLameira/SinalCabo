@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntitlementProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <SObjectType>WorkOrder</SObjectType>
+    <active>true</active>
+    <businessHours>Default</businessHours>
+    <description>Alerta de risco da reabertura com a caixa ja ligada pelo TEC. PROVA (Marco, 09/12/2026), NAO e processo de producao. Desactivar depois da prova.</description>
+    <entryStartDateField>WorkOrder.Data_Atribuicao_Cliente__c</entryStartDateField>
+    <exitCriteriaFilterItems>
+        <field>WorkOrder.Data_Entrega_Cadastro__c</field>
+        <operation>notEqual</operation>
+        <value></value>
+    </exitCriteriaFilterItems>
+    <milestones>
+        <businessHours>Default</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneName>TE %28intervenção%29</milestoneName>
+        <minutesToComplete>30</minutesToComplete>
+        <useCriteriaStartTime>false</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <businessHours>Default</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCriteriaFilterItems>
+            <field>WorkOrder.Data_Fecho_Tecnico__c</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </milestoneCriteriaFilterItems>
+        <milestoneName>TEC %28cadastro%29</milestoneName>
+        <minutesToComplete>60</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SC_FS_SLA_Marcar_Risco</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>-59</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <businessHours>Default</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCriteriaFilterItems>
+            <field>WorkOrder.Prova_Reab_Inicio__c</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </milestoneCriteriaFilterItems>
+        <milestoneName>SC FS Prova Reab TE reabertura</milestoneName>
+        <minutesCustomClass>SC_FS_Prova_Reab_Minutos</minutesCustomClass>
+        <timeTriggers>
+            <actions>
+                <name>SC_FS_Prova_Reab_Marcar_Aviso</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>SC_FS_SLA_Marcar_Risco</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>-1</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+</EntitlementProcess>

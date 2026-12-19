@@ -1252,6 +1252,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>FSL__UserSetting__c.FSL__Custom_Gantt_Views__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>FSL__UserSetting__c.FSL__Date_Horizon_Properties__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -1278,6 +1283,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>FSL__UserSetting__c.FSL__Drag_Na_Type__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>FSL__UserSetting__c.FSL__Enable_Magnetization__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
@@ -1573,6 +1583,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>FSL__UserSetting__c.FSL__Skills_Logic_Operator__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>FSL__UserSetting__c.FSL__Sticky_Separator_Position__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

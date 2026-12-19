@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Spike bloco 0 (prova 3a): leitura e edicao dos dois campos de prova da marcacao. Temporario, a remover na limpeza.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ServiceAppointment.SC_FS_SPIKE_Motivo__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>ServiceAppointment.SC_FS_SPIKE_Prazo__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>SC FS SPIKE Leitura</label>
+</PermissionSet>

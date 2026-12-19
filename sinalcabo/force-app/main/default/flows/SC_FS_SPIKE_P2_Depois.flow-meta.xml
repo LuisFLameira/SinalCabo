@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Atribuir</name>
+        <label>Atribuir</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fValor</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Spike bloco 0, temporario, a apagar na limpeza. Prova 2: ordem 1500, mede se os flows sem ordem correm entre as faixas.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fValor</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Subject} &amp; &quot;|1500:d=&quot; &amp; IF(ISBLANK({!$Record.Data_Fecho_Tecnico__c}), &quot;n&quot;, &quot;s&quot;)</expression>
+    </formulas>
+    <interviewLabel>SC FS SPIKE P2 Depois {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SC FS SPIKE P2 Depois</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Atribuir</targetReference>
+        </connector>
+        <filterFormula>AND(BEGINS({!$Record.Subject}, &quot;TESTE-SPIKE P2&quot;), ISCHANGED({!$Record.Status}))</filterFormula>
+        <object>WorkOrder</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>1500</triggerOrder>
+</Flow>

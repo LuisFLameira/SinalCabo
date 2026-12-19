@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prova_Reab_Aviso__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>PROVA do milestone da reabertura (Marco, 09/12/2026). Remover depois da prova.</description>
+    <label>Prova Reab Aviso</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

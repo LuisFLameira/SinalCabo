@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <choices>
+        <name>ch_Acesso_ao_local</name>
+        <choiceText>Acesso ao local</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Acesso ao local</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ch_Autoridade</name>
+        <choiceText>Autoridade</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Autoridade</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ch_Licenciamento</name>
+        <choiceText>Licenciamento</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Licenciamento</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ch_Material_da_NOS</name>
+        <choiceText>Material da NOS</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Material da NOS</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ch_Meios_da_SinalCabo</name>
+        <choiceText>Meios da Sinalcabo</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Meios da SinalCabo</stringValue>
+        </value>
+    </choices>
+    <description>Spike bloco 0, temporario, a apagar na limpeza. D-1: cria uma tarefa (proxy do pedido de ida) com a hora do toque na descricao, para medir a fila sem rede e a hora de sincronizacao. Nao escreve na ordem nem na marcacao.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fDescricao</name>
+        <dataType>String</dataType>
+        <expression>&quot;toque &quot; &amp; TEXT({!$Flow.CurrentDateTime})</expression>
+    </formulas>
+    <formulas>
+        <name>fSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;TESTE-SPIKE D-1 &quot; &amp; {!fld_Motivo}</expression>
+    </formulas>
+    <interviewLabel>SC FS SPIKE D-1 tarefa {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SC FS SPIKE D-1 tarefa</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>FieldServiceMobile</processType>
+    <recordCreates>
+        <name>Criar_Tarefa</name>
+        <label>Criar tarefa</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>Ecra_Fim</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>fDescricao</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>fSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>recMarcacao.ParentRecordId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Marcacao</name>
+        <label>Get marcacao</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Ecra_Motivo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id</elementReference>
+            </value>
+        </filters>
+        <object>ServiceAppointment</object>
+        <outputReference>recMarcacao</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>ParentRecordId</queriedFields>
+    </recordLookups>
+    <screens>
+        <name>Ecra_Fim</name>
+        <label>Pedido registado (D-1)</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>disp_Fim</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Tarefa de prova criada&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Motivo: {!fld_Motivo}&lt;/p&gt;&lt;p&gt;{!fDescricao}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Ecra_Motivo</name>
+        <label>Motivo (D-1)</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Criar_Tarefa</targetReference>
+        </connector>
+        <fields>
+            <name>fld_Motivo</name>
+            <choiceReferences>ch_Material_da_NOS</choiceReferences>
+            <choiceReferences>ch_Autoridade</choiceReferences>
+            <choiceReferences>ch_Licenciamento</choiceReferences>
+            <choiceReferences>ch_Acesso_ao_local</choiceReferences>
+            <choiceReferences>ch_Meios_da_SinalCabo</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Motivo da paragem</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Marcacao</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>recMarcacao</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ServiceAppointment</objectType>
+    </variables>
+</Flow>

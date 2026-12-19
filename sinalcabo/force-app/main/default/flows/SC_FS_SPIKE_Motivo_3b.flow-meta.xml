@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <choices>
+        <name>ch_Acesso_ao_local</name>
+        <choiceText>Acesso ao local</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Acesso ao local</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ch_Autoridade</name>
+        <choiceText>Autoridade</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Autoridade</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ch_Licenciamento</name>
+        <choiceText>Licenciamento</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Licenciamento</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ch_Material_da_NOS</name>
+        <choiceText>Material da NOS</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Material da NOS</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ch_Meios_da_SinalCabo</name>
+        <choiceText>Meios da Sinalcabo</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Meios da SinalCabo</stringValue>
+        </value>
+    </choices>
+    <description>Spike bloco 0, temporario, a apagar na limpeza. Prova 3b: lista fixa de 5 motivos de intervencao no flow, com e sem rede. Nao grava nada.</description>
+    <environments>Default</environments>
+    <interviewLabel>SC FS SPIKE Motivo 3b {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SC FS SPIKE Motivo 3b</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>FieldServiceMobile</processType>
+    <screens>
+        <name>Ecra_Fim</name>
+        <label>Escolhido (3b)</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>disp_Fim</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Valor escolhido&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Motivo: {!fld_Motivo}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Ecra_Motivo</name>
+        <label>Motivo (3b)</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Ecra_Fim</targetReference>
+        </connector>
+        <fields>
+            <name>fld_Motivo</name>
+            <choiceReferences>ch_Material_da_NOS</choiceReferences>
+            <choiceReferences>ch_Autoridade</choiceReferences>
+            <choiceReferences>ch_Licenciamento</choiceReferences>
+            <choiceReferences>ch_Acesso_ao_local</choiceReferences>
+            <choiceReferences>ch_Meios_da_SinalCabo</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Motivo da paragem</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Ecra_Motivo</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

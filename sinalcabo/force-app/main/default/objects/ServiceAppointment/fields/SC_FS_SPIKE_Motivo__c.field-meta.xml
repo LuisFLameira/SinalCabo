@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SC_FS_SPIKE_Motivo__c</fullName>
+    <description>Spike bloco 0 (prova 3a): motivo dependente do SC_FS_SPIKE_Prazo__c, conjunto local. Nao toca no SC_FS_Motivo_Paragem. A apagar na limpeza do spike.</description>
+    <label>SC FS SPIKE Motivo</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>SC_FS_SPIKE_Prazo__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Material da NOS</fullName>
+                <default>false</default>
+                <label>Material da NOS</label>
+            </value>
+            <value>
+                <fullName>Autoridade</fullName>
+                <default>false</default>
+                <label>Autoridade</label>
+            </value>
+            <value>
+                <fullName>Licenciamento</fullName>
+                <default>false</default>
+                <label>Licenciamento</label>
+            </value>
+            <value>
+                <fullName>Acesso ao local</fullName>
+                <default>false</default>
+                <label>Acesso ao local</label>
+            </value>
+            <value>
+                <fullName>Meios da SinalCabo</fullName>
+                <default>false</default>
+                <label>Meios da Sinalcabo</label>
+            </value>
+            <value>
+                <fullName>Cadastro entregue ao operador</fullName>
+                <default>false</default>
+                <label>Cadastro entregue ao operador</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Intervencao</controllingFieldValue>
+            <valueName>Material da NOS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Intervencao</controllingFieldValue>
+            <valueName>Autoridade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Intervencao</controllingFieldValue>
+            <valueName>Licenciamento</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Intervencao</controllingFieldValue>
+            <valueName>Acesso ao local</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Intervencao</controllingFieldValue>
+            <valueName>Meios da SinalCabo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cadastro</controllingFieldValue>
+            <valueName>Cadastro entregue ao operador</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -75,6 +75,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
+        <field>Entitlement.SvcApptBookingWindowsId</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>FSL__Criteria__c.FSL__Criteria_Items__c</field>
         <readable>true</readable>
     </fieldPermissions>

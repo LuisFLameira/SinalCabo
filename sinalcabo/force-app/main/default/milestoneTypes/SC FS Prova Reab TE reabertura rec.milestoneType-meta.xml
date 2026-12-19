@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MilestoneType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>PROVA do milestone da reabertura, recorrencia independente (Marco, 09/12/2026). Remover depois da prova.</description>
+    <recurrenceType>recursIndependently</recurrenceType>
+</MilestoneType>
